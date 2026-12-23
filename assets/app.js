@@ -54,7 +54,7 @@ function copyText(text,btn){function done(){if(!btn)return;var l=btn.querySelect
 function fb(){var a=document.createElement("textarea");a.value=text;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(fb);else fb()}
 function updateDetail(){if(state.cur===null)return;var ic=D[state.cur],lk=lockedNow();
-$("#previewIcon").innerHTML=svg(ic,Math.max(48,Math.min(160,state.size*3)),previewColor(state.color),false);
+$("#previewIcon").innerHTML=svg(ic,Math.max(40,Math.min(96,state.size*3)),previewColor(state.color),false);
 $("#sizeval").textContent=state.size;
 var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle("on",tabs[i].dataset.t===state.tab);
 $("#websection").style.display=state.tab==="web"?"block":"none";
