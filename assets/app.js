@@ -1,0 +1,81 @@
+(function(){
+"use strict";
+var K=[75,105,99,111,110,55,120,33,81,122],D=[],CH=[],loaded=0,totalChunks=window.__N||0;
+var state={q:"",sort:"popular",shown:120,cur:null,tab:"web",fmt:"xml",size:96,color:"#111827",primary:"#111827",bg:"white",unlockedFor:-1};
+var $=function(s){return document.querySelector(s)};
+function dec(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K[i%K.length];return JSON.parse(new TextDecoder().decode(u))}
+window.__c=function(s){try{var a=dec(s);for(var i=0;i<a.length;i++)D[a[i][0]]=a[i][1]}catch(e){}loaded++;render();if(loaded>=totalChunks)$("#loading").style.display="none"};
+function loadChunks(){for(var i=0;i<totalChunks;i++){var sc=document.createElement("script");sc.src="assets/d"+(i<10?"0":"")+i+".js";sc.async=true;document.head.appendChild(sc)}}
+function norm(s){return (s||"").toLowerCase().replace(/\s*\.(xml|svg|png)\s*$/,"").replace(/[\s_-]+/g,"")}
+function idxs(){var a=[],i;for(i=0;i<D.length;i++)if(D[i])a.push(i);
+if(state.sort==="new"){var l=a.filter(function(x){return x>=4004}).reverse(),r=a.filter(function(x){return x<4004});a=l.concat(r)}
+else if(state.sort==="az")a.sort(function(x,y){return D[x].name<D[y].name?-1:1});
+else if(state.sort==="za")a.sort(function(x,y){return D[x].name>D[y].name?-1:1});
+if(state.q){var q=norm(state.q);a=a.filter(function(x){return norm(D[x].name).indexOf(q)>-1||norm(D[x].original).indexOf(q)>-1})}
+return a}
+function primary(ic){if(ic.colors)for(var i=0;i<ic.colors.length;i++)if(ic.colors[i])return ic.colors[i];return "#111827"}
+function fillFor(ic,i,picked,grid){var c=ic.colors?ic.colors[i]:null;
+if(grid)return c||"#e5e7eb";
+if(!c)return picked;
+if(c.toLowerCase()===state.primary.toLowerCase())return picked;
+return c}
+function svg(ic,size,picked,grid,bg){var p="";for(var i=0;i<ic.paths.length;i++)p+='<path d="'+ic.paths[i]+'" fill="'+fillFor(ic,i,picked,grid)+'" fill-rule="evenodd"/>';
+return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24">'+(bg?'<rect width="24" height="24" fill="'+bg+'"/>':"")+p+"</svg>"}
+function render(){var a=idxs(),g=$("#grid"),h="",n=Math.min(state.shown,a.length);
+$("#count").textContent="4109+ icons";
+for(var j=0;j<n;j++){var i=a[j],ic=D[i],locked=i>=4004;
+h+='<button class="card" data-i="'+i+'"><span class="badges">'+(locked?'<span class="b new">NEW</span><span class="b lock">LOCKED</span>':"")+'</span><span class="ic">'+svg(ic,44,primary(ic),true)+'</span><span class="nm">'+ic.name+'.xml</span><span class="no">#'+(i+1)+"</span></button>"}
+g.innerHTML=h||'<p class="empty">No icons found</p>';
+var cards=g.querySelectorAll(".card");for(var k=0;k<cards.length;k++)cards[k].onclick=function(){open(+this.dataset.i)}}
+function lockedNow(){return state.cur>=4004&&state.unlockedFor!==state.cur}
+function open(i){state.cur=i;state.unlockedFor=-1;var ic=D[i];state.primary=primary(ic);state.color=state.primary;state.tab="web";state.fmt="xml";state.size=96;
+$("#detail").classList.add("open");$("#dname").textContent=ic.name+".xml";$("#dno").textContent="#"+(i+1)+" of 4109+";
+$("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();$("#unlockbox").style.display=i>=4004?"block":"none";$("#codein").value="";$("#err").textContent="";updateDetail()}
+function close(){state.unlockedFor=-1;state.cur=null;$("#detail").classList.remove("open")}
+function xmlCode(ic){var s='<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="24dp"\n    android:height="24dp"\n    android:viewportWidth="24"\n    android:viewportHeight="24">\n';
+for(var i=0;i<ic.paths.length;i++)s+='    <path\n        android:fillColor="'+fillFor(ic,i,state.color,false)+'"\n        android:fillType="evenOdd"\n        android:pathData="'+ic.paths[i]+'"/>\n';
+return s+"</vector>"}
+function composeCode(ic){var s="val "+ic.name.replace(/[^a-zA-Z0-9]/g,"")+"Icon: ImageVector\n    get() = ImageVector.Builder(\n        name = \""+ic.name+"\", defaultWidth = 24.dp,\n        defaultHeight = 24.dp, viewportWidth = 24f,\n        viewportHeight = 24f\n    ).apply {\n";
+for(var i=0;i<ic.paths.length;i++)s+='        path(fill = SolidColor(Color(0xFF'+fillFor(ic,i,state.color,false).slice(1).toUpperCase()+'))) {\n            addPathNodes("'+ic.paths[i]+'")\n        }\n';
+return s+"    }.build()"}
+function updateDetail(){if(state.cur===null)return;var ic=D[state.cur],lk=lockedNow();
+$("#preview").innerHTML=svg(ic,state.size,state.color,false);
+$("#sizeval").textContent=state.size+"px";
+var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle("on",tabs[i].dataset.t===state.tab);
+$("#webtools").style.display=state.tab==="web"?"flex":"none";
+$("#androidtools").style.display=state.tab==="android"?"flex":"none";
+$("#codewrap").style.display=state.tab==="android"?"block":"none";
+$("#code").textContent=lk?"Locked — enter the unlock code to view code.":(state.fmt==="xml"?xmlCode(ic):composeCode(ic));
+$("#copy").disabled=lk;$("#dlSvg").disabled=lk;
+$("#dl").textContent=lk?"Download PNG":("Download "+(state.tab==="web"?"SVG":state.tab==="android"?"XML":"PNG"));
+$("#locknote").style.display=lk?"block":"none";
+$("#unlockbox").style.display=state.cur>=4004&&lk?"block":"none"}
+function save(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+function bgColor(){return state.bg==="white"?"#ffffff":"#111827"}
+function exportSVG(){var ic=D[state.cur];save(ic.name+".svg",new Blob([svg(ic,512,state.color,false,bgColor())],{type:"image/svg+xml"}))}
+function exportPNG(){var ic=D[state.cur],img=new Image(),s=svg(ic,512,state.color,false,bgColor());
+img.onload=function(){var c=document.createElement("canvas");c.width=c.height=512;c.getContext("2d").drawImage(img,0,0,512,512);c.toBlob(function(b){save(ic.name+".png",b)})};
+img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h}
+document.addEventListener("DOMContentLoaded",function(){
+loadChunks();
+$("#search").addEventListener("input",function(){state.q=this.value;state.shown=120;render()});
+$("#sort").addEventListener("change",function(){state.sort=this.value;state.shown=120;render()});
+new IntersectionObserver(function(e){if(e[0].isIntersecting){state.shown+=120;render()}}).observe($("#sentinel"));
+$("#close").onclick=close;$("#detail").addEventListener("click",function(e){if(e.target===this)close()});
+var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){state.tab=this.dataset.t;updateDetail()};
+$("#minus").onclick=function(){state.size=Math.max(24,state.size-8);updateDetail()};
+$("#plus").onclick=function(){state.size=Math.min(192,state.size+8);updateDetail()};
+$("#picker").addEventListener("input",function(){state.color=this.value;$("#hex").textContent=this.value.toUpperCase();updateDetail()});
+$("#reset").onclick=function(){state.color=state.primary;$("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();updateDetail()};
+var bgs=document.querySelectorAll("[data-bg]");for(var j=0;j<bgs.length;j++)bgs[j].onclick=function(){state.bg=this.dataset.bg;var all=document.querySelectorAll("[data-bg]");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",all[k]===this)};
+var fmts=document.querySelectorAll("[data-fmt]");for(var m=0;m<fmts.length;m++)fmts[m].onclick=function(){state.fmt=this.dataset.fmt;var all=document.querySelectorAll("[data-fmt]");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",all[k]===this);updateDetail()};
+$("#dlSvg").onclick=function(){if(!lockedNow())exportSVG()};
+$("#dlPng").onclick=exportPNG;
+$("#copy").onclick=function(){if(!lockedNow()&&navigator.clipboard)navigator.clipboard.writeText($("#code").textContent)};
+$("#dl").onclick=function(){if(lockedNow()||state.tab==="apple")exportPNG();else if(state.tab==="web")exportSVG();else save(D[state.cur].name+".xml",new Blob([xmlCode(D[state.cur])],{type:"text/xml"}))};
+$("#unlock").onclick=function(){var v=$("#codein").value.trim().toLowerCase();
+if(hash(v)===2861512092){state.unlockedFor=state.cur;$("#err").textContent="";updateDetail()}
+else $("#err").textContent="Wrong code"};
+});
+})();
