@@ -23,14 +23,14 @@ function previewColor(c){var n=parseInt(c.slice(1),16),r=(n>>16)&255,g=(n>>8)&25
 function svg(ic,size,picked,grid,bg){var p="";for(var i=0;i<ic.paths.length;i++)p+='<path d="'+ic.paths[i]+'" fill="'+fillFor(ic,i,picked,grid)+'" fill-rule="evenodd"/>';
 return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24">'+(bg?'<rect width="24" height="24" fill="'+bg+'"/>':"")+p+"</svg>"}
 function render(){var a=idxs(),g=$("#grid"),h="",n=Math.min(state.shown,a.length);
-$("#count").textContent="4109+ icons";
+$("#count").textContent="4111+ icons";
 for(var j=0;j<n;j++){var i=a[j],ic=D[i],locked=i>=4004;
 h+='<button class="card" data-i="'+i+'"><span class="badges">'+(locked?'<span class="b new">NEW</span><span class="b lock">LOCKED</span>':"")+'</span><span class="ic">'+svg(ic,40,primary(ic),true)+'</span><span class="nm">'+ic.name+'.xml</span><span class="no">#'+(i+1)+"</span></button>"}
 g.innerHTML=h||'<p class="empty">No icons found</p>';
 var cards=g.querySelectorAll(".card");for(var k=0;k<cards.length;k++)cards[k].onclick=function(){open(+this.dataset.i)}}
 function lockedNow(){return state.cur>=4004&&state.unlockedFor!==state.cur}
 function open(i){state.cur=i;state.unlockedFor=-1;var ic=D[i];state.primary=primary(ic);state.color=state.primary;state.tab="android";state.fmt="xml";state.size=24;
-$("#detail").classList.add("open");$("#dname").textContent=ic.name.charAt(0).toUpperCase()+ic.name.slice(1);$("#dno").textContent=ic.name+".xml · #"+(i+1)+" of 4109+";$("#dicon").innerHTML=svg(ic,34,state.primary,true);
+$("#detail").classList.add("open");$("#dname").textContent=ic.name.charAt(0).toUpperCase()+ic.name.slice(1);$("#dno").textContent=ic.name+".xml · #"+(i+1)+" of 4111+";$("#dicon").innerHTML=svg(ic,34,state.primary,true);
 $("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();$("#unlockbox").style.display=i>=4004?"block":"none";$("#codein").value="";$("#err").textContent="";updateDetail()}
 function close(){state.unlockedFor=-1;state.cur=null;$("#detail").classList.remove("open")}
 function xmlCode(ic){var s='<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="'+state.size+'dp"\n    android:height="'+state.size+'dp"\n    android:viewportWidth="24"\n    android:viewportHeight="24">\n';
