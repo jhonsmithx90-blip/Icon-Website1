@@ -2,24 +2,37 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Icon Website — 4109+ Icons</title><link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<header><h1>Icon Website</h1><p class="sub">Download thousands of modern vector icons for free — no copyright restrictions. Use them in your Android, web and iOS projects as XML, SVG or PNG, free for personal and commercial use.</p></header>
-<div class="bar"><div class="bar-in"><div class="searchwrap"><input id="search" placeholder="Searching icon" autocomplete="off">
-<select id="sort" aria-label="Sort icons"><option value="popular" selected>Popular first</option><option value="new">New first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></div>
+<header><h1>4109+ <span class="accent">Icons</span></h1><p class="sub">Download thousands of modern vector icons for free — no copyright restrictions. Use them in your Android, web and iOS projects as XML, SVG or PNG, free for personal and commercial use.</p></header>
+<div class="bar"><div class="bar-in"><div class="searchwrap"><span class="mag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></span><input id="search" placeholder="Searching icon" autocomplete="off">
+<span class="sortwrap"><select id="sort" aria-label="Sort icons"><option value="popular" selected>Popular first</option><option value="new">New first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 9l7 7 7-7"/></svg></span></span></div>
 <span id="count">4109+ icons</span></div></div>
 <main><div id="grid"></div><div id="loading">Loading icons…</div><div id="sentinel"></div></main>
 <footer>All icons are free to download and copyright-free — use them in personal and commercial projects, no attribution required.</footer>
 <div id="detail"><div class="sheet">
-<div class="top"><div><h2 id="dname"></h2><p id="dno"></p></div><button id="close" aria-label="Close">×</button></div>
-<div id="preview"></div>
-<div class="row"><span>Size</span><button id="minus">−</button><span id="sizeval"></span><button id="plus">+</button>
-<span>Color</span><input type="color" id="picker"><span id="hex"></span><button id="reset">Reset</button></div>
-<div class="row"><button class="tab on" data-t="web">Web</button><button class="tab" data-t="android">Android</button><button class="tab" data-t="apple">Apple</button></div>
-<div class="row" id="webtools"><button id="dlSvg">SVG</button><button id="dlPng">PNG</button><span>Background</span><button data-bg="white" class="on">White</button><button data-bg="dark">Dark</button></div>
-<div class="row" id="androidtools" style="display:none"><button data-fmt="xml" class="on">XML</button><button data-fmt="compose">Compose</button><button id="copy">Copy code</button></div>
-<div id="codewrap" style="display:none"><pre id="code"></pre></div>
+<div class="top"><span id="dicon"></span><div class="dtitle"><h2 id="dname"></h2><p id="dno"></p></div><button id="close" aria-label="Close">×</button></div>
+<div class="detail-main">
+<div id="preview"><span id="previewIcon"></span><button id="copyPreview" aria-label="Copy code"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+<div class="controls">
+<label>Size</label>
+<div class="stepper"><button id="minus" aria-label="Smaller">−</button><span id="sizeval">24</span><button id="plus" aria-label="Bigger">+</button></div>
+<label class="colorlab">Color</label>
+<label class="colorpill"><input type="color" id="picker"><span id="hex">#000000</span></label>
+<button id="reset"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg> Reset</button>
+</div>
+</div>
+<p class="single-note">Android vector, SVG ar PNG — single download.</p>
+<div class="tabs"><button class="tab" data-t="web">Web</button><button class="tab on" data-t="android">Android</button><button class="tab" data-t="apple">Apple</button></div>
+<div id="websection" style="display:none"><div class="row" id="webtools"><button id="dlSvg" class="pill">SVG</button><button id="dlPng" class="pill">PNG</button><span>Background</span><button data-bg="white" class="pill on">White</button><button data-bg="dark" class="pill">Dark</button></div></div>
+<div id="androidsection">
+<div class="radio-row" id="androidtools"><button data-fmt="xml" class="radio-btn on"><span class="radio"></span>XML</button><button data-fmt="compose" class="radio-btn"><span class="radio"></span>Compose</button></div>
+<h3 class="use-h" id="useH">Use with Views</h3>
+<p class="use-p" id="useP">Vector Drawable XML download kore <b>res/drawable</b> folder-e rakho, tarpor ImageView-te use koro.</p>
+<div id="codewrap"><div class="codehead"><button id="copy">Copy code</button></div><pre id="code"></pre></div>
+</div>
+<div id="applesection" style="display:none"><p class="use-p" style="margin-top:22px">PNG image download kore iOS project-e use koro.</p></div>
 <p id="locknote" style="display:none">🔒 Locked icon — PNG image download only. Enter the unlock code for XML, SVG and code copy.</p>
-<div id="unlockbox" style="display:none"><div class="row"><input id="codein" placeholder="Unlock code"><button id="unlock">Unlock</button></div><p id="err"></p></div>
-<button id="dl">Download</button>
+<div id="unlockbox" style="display:none"><div class="row" style="margin:0"><input id="codein" placeholder="Unlock code"><button id="unlock">Unlock</button></div><p id="err"></p></div>
+<div class="dlbar"><div class="dlbar-in"><button id="dl">Download XML</button></div></div>
 </div></div>
 <script>window.__N=21</script><script src="assets/app.js"></script>
 </body></html>
