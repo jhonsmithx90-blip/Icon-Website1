@@ -122,83 +122,88 @@ syncSort();window.matchMedia("(min-width:1024px)").addEventListener("change",fun
 });
 })();
 
-/* ===== Fonts / Noto / Knowledge / FAQ sections ===== */
+/* ===== Fonts / Noto / Knowledge / FAQ sections =====
+   100+ Google Fonts, 30+ languages. Font CSS is lazy-loaded per row
+   (IntersectionObserver) so the Icons page stays fast. */
 (function(){
 "use strict";
-var FONTS=[
-["Inter","Business","English","Variable · rsms","Everyone has the right to freedom of thought"],
-["Roboto","Business","English","12 styles · Google","Everyone has the right to freedom of thought"],
-["Poppins","Playful","English","18 styles · Indian Type Foundry","Everyone has the right to freedom of thought"],
-["Montserrat","Business","English","18 styles · Julieta Ulanovsky","Everyone has the right to freedom of thought"],
-["Open Sans","Calm","English","Variable · Steve Matteson","Everyone has the right to freedom of thought"],
-["Lato","Calm","English","10 styles · Łukasz Dziedzic","Everyone has the right to freedom of thought"],
-["Oswald","Loud","English","Variable · Vernon Adams","Everyone has the right to freedom of thought"],
-["Raleway","Fancy","English","18 styles · Matt McInerney","Everyone has the right to freedom of thought"],
-["Playfair Display","Fancy","English","Variable · Claus Eggers","Everyone has the right to freedom of thought"],
-["Merriweather","Calm","English","8 styles · Sorkin Type","Everyone has the right to freedom of thought"],
-["Nunito","Playful","English","Variable · Vernon Adams","Everyone has the right to freedom of thought"],
-["Work Sans","Business","English","Variable · Wei Huang","Everyone has the right to freedom of thought"],
-["DM Sans","Business","English","Variable · Colophon","Everyone has the right to freedom of thought"],
-["Manrope","Futuristic","English","Variable · Michael Sharanda","Everyone has the right to freedom of thought"],
-["Space Grotesk","Futuristic","English","Variable · Florian Karsten","Everyone has the right to freedom of thought"],
-["Rubik","Playful","English","Variable · Hubert & Fischer","Everyone has the right to freedom of thought"],
-["Bebas Neue","Loud","English","1 style · Fontfabric","EVERYONE HAS THE RIGHT TO FREEDOM"],
-["Pacifico","Artistic","English","1 style · Vernon Adams","Everyone has the right to freedom"],
-["Dancing Script","Fancy","English","Variable · Impallari Type","Everyone has the right to freedom"],
-["JetBrains Mono","Business","English","Variable · JetBrains","const freedom = true; // code font"],
-["Hind Siliguri","Calm","Bangla","5 styles · Indian Type Foundry","সকল মানুষ স্বাধীনভাবে জন্মগ্রহণ করে"],
-["Noto Sans Bengali","Calm","Bangla","Variable · Google","সকল মানুষ স্বাধীনভাবে জন্মগ্রহণ করে"],
-["Baloo Da 2","Playful","Bangla","Variable · Ek Type","সকল মানুষ স্বাধীনভাবে জন্মগ্রহণ করে"],
-["Noto Sans Arabic","Calm","Arabic","Variable · Google","يولد جميع الناس أحراراً ومتساوين"],
-["Noto Sans Devanagari","Calm","Hindi","Variable · Google","सभी मनुष्यों को गौरव और अधिकार प्राप्त हैं"],
-["Noto Sans JP","Business","Japanese","Variable · Google","すべての人間は自由であり"],
-["Noto Sans KR","Business","Korean","Variable · Google","모든 사람은 자유롭고 평등하게"],
-["Noto Sans SC","Business","Chinese","Variable · Google","人人生而自由，在尊严和权利上一律平等"],
-["Noto Sans Thai","Calm","Thai","Variable · Google","มนุษย์ทั้งหลายเกิดมาอิสระ"],
-["Noto Sans Tamil","Calm","Tamil","Variable · Google","மனிதர்கள் அனைவரும் சுதந்திரமாகப் பிறந்தவர்கள்"]];
-var NOTO=[
-["Noto Sans Bengali","Bangla","সকল মানুষ স্বাধীনভাবে জন্মগ্রহণ করে এবং মর্যাদা ও অধিকারে সমান।"],
-["Noto Sans","English / Latin","Everyone has the right to freedom of thought, conscience and religion."],
-["Noto Serif","English / Latin","Everyone has the right to freedom of thought, conscience and religion."],
-["Noto Sans Devanagari","Hindi","सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता प्राप्त है।"],
-["Noto Sans Arabic","Arabic","يولد جميع الناس أحراراً ومتساوين في الكرامة والحقوق."],
-["Noto Sans JP","Japanese","すべての人間は、生れながらにして自由であり、かつ、尊厳と権利とについて平等である。"],
-["Noto Sans KR","Korean","모든 사람은 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동등하다."],
-["Noto Sans SC","Chinese (Simplified)","人人生而自由，在尊严和权利上一律平等。"],
-["Noto Sans Thai","Thai","มนุษย์ทั้งหลายเกิดมาอิสระและเสมอภาคกันในเกียรติศักดิ์และสิทธิ"],
-["Noto Sans Tamil","Tamil","மனிதர்கள் அனைவரும் சுதந்திரமாகவே பிறந்தவர்கள்; அவர்கள் மதிப்பிலும் உரிமைகளிலும் சமமானவர்கள்."]];
+var SAMPLES={"English": "Everyone has the right to freedom of thought", "Bangla": "সকল মানুষ স্বাধীনভাবে জন্মগ্রহণ করে", "Hindi": "सभी मनुष्यों को गौरव और अधिकार प्राप्त हैं", "Urdu": "تمام انسان آزاد اور برابر پیدا ہوئے ہیں", "Arabic": "يولد جميع الناس أحراراً ومتساوين", "Tamil": "மனிதர்கள் அனைவரும் சுதந்திரமாகப் பிறந்தவர்கள்", "Telugu": "మానవులందరూ స్వతంత్రులుగా జన్మించారు", "Malayalam": "എല്ലാ മനുഷ്യരും സ്വതന്ത്രരായി ജനിക്കുന്നു", "Kannada": "ಎಲ್ಲಾ ಮನುಷ್ಯರು ಸ್ವತಂತ್ರರಾಗಿ ಜನಿಸಿದ್ದಾರೆ", "Gujarati": "બધા મનુષ્યો સ્વતંત્ર જન્મ્યા છે", "Punjabi": "ਸਾਰੇ ਮਨੁੱਖ ਸੁਤੰਤਰ ਪੈਦਾ ਹੋਏ ਹਨ", "Japanese": "すべての人間は自由であり、平等である", "Korean": "모든 사람은 자유롭고 평등하게 태어났다", "Chinese": "人人生而自由，在尊严和权利上一律平等", "Thai": "มนุษย์ทั้งหลายเกิดมาอิสระและเสมอภาคกัน", "Russian": "Все люди рождаются свободными и равными", "Ukrainian": "Всі люди народжуються вільними і рівними", "Greek": "Όλοι οι άνθρωποι γεννιούνται ελεύθεροι", "Spanish": "Todos los seres humanos nacen libres e iguales", "French": "Tous les êtres humains naissent libres et égaux", "German": "Alle Menschen sind frei und gleich an Würde", "Portuguese": "Todos os seres humanos nascem livres e iguais", "Turkish": "Bütün insanlar özgür ve eşit doğarlar", "Vietnamese": "Mọi người sinh ra đều tự do và bình đẳng", "Italian": "Tutti gli esseri umani nascono liberi ed eguali", "Dutch": "Alle mensen worden vrij en gelijk geboren", "Swedish": "Alla människor är födda fria och lika", "Polish": "Wszyscy ludzie rodzą się wolni i równi", "Czech": "Všichni lidé se rodí svobodní a sobě rovní", "Hebrew": "כל בני האדם נולדו חופשיים ושווים", "Persian": "همهٔ انسان‌ها آزاد و برابر به دنیا می‌آیند", "Armenian": "Բոլոր մարդիկ ծնվում են ազատ և հավասար", "Georgian": "ყველა ადამიანი იბადება თავისუფალი და თანასწორი", "Khmer": "មនុស្សទាំងអស់កើតមកមានសេរីភាព", "Lao": "ມະນຸດທຸກຄົນເກີດມາມີອິດສະລະພາບ", "Myanmar": "လူသားအားလုံးသည် လွတ်လပ်စွာ မွေးဖွားလာကြသည်", "Sinhala": "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබති", "Nepali": "सबै मानिसहरू स्वतन्त्र जन्मिएका छन्", "Marathi": "सर्व मानव मुक्त आणि समान जन्मले आहेत", "Amharic": "ሰዎች ሁሉ ነፃ ሆነው ተወልደዋል", "Mongolian": "ᠪᠦᠬᠦ ᠬᠦᠮᠦᠨ ᠴᠢᠯᠥᠭᠡᠲᠡᠢ ᠲᠥᠷᠥᠵᠦ", "Tibetan": "མི་རིགས་ཐམས་ཅད་རང་དབང་དང་ལྡན་པར་སྐྱེས་པ་རེད།"};
+var FONTS=[["Inter", "Business", "English"], ["Roboto", "Business", "English"], ["Montserrat", "Business", "English"], ["Work Sans", "Business", "English"], ["DM Sans", "Business", "English"], ["Source Sans 3", "Business", "English"], ["Ubuntu", "Business", "English"], ["Fira Sans", "Business", "English"], ["Barlow", "Business", "English"], ["Archivo", "Business", "English"], ["Libre Franklin", "Business", "English"], ["Public Sans", "Business", "English"], ["IBM Plex Sans", "Business", "English"], ["Josefin Sans", "Business", "English"], ["Open Sans", "Calm", "English"], ["Lato", "Calm", "English"], ["Merriweather", "Calm", "English"], ["Nunito", "Calm", "English"], ["Quicksand", "Calm", "English"], ["Lora", "Calm", "English"], ["Crimson Pro", "Calm", "English"], ["EB Garamond", "Calm", "English"], ["Domine", "Calm", "English"], ["Vollkorn", "Calm", "English"], ["Spectral", "Calm", "English"], ["Bitter", "Calm", "English"], ["Arvo", "Calm", "English"], ["Zilla Slab", "Calm", "English"], ["Poppins", "Playful", "English"], ["Rubik", "Playful", "English"], ["Comfortaa", "Playful", "English"], ["Lobster", "Playful", "English"], ["Raleway", "Fancy", "English"], ["Playfair Display", "Fancy", "English"], ["Dancing Script", "Fancy", "English"], ["Caveat", "Fancy", "English"], ["Great Vibes", "Fancy", "English"], ["Satisfy", "Fancy", "English"], ["Cinzel", "Fancy", "English"], ["Abril Fatface", "Fancy", "English"], ["DM Serif Display", "Fancy", "English"], ["Oswald", "Loud", "English"], ["Bebas Neue", "Loud", "English"], ["Anton", "Loud", "English"], ["Pacifico", "Artistic", "English"], ["Manrope", "Futuristic", "English"], ["Space Grotesk", "Futuristic", "English"], ["JetBrains Mono", "Business", "English"], ["Noto Sans", "Business", "English"], ["Noto Serif", "Business", "English"], ["IBM Plex Serif", "Business", "English"], ["Hind Siliguri", "Calm", "Bangla"], ["Noto Sans Bengali", "Calm", "Bangla"], ["Noto Serif Bengali", "Calm", "Bangla"], ["Tiro Bangla", "Calm", "Bangla"], ["Baloo Da 2", "Playful", "Bangla"], ["Hind", "Calm", "Hindi"], ["Noto Sans Devanagari", "Calm", "Hindi"], ["Tiro Devanagari Hindi", "Calm", "Hindi"], ["Rajdhani", "Loud", "Hindi"], ["Noto Nastaliq Urdu", "Calm", "Urdu"], ["Gulzar", "Calm", "Urdu"], ["Noto Sans Arabic", "Calm", "Arabic"], ["Noto Naskh Arabic", "Calm", "Arabic"], ["Amiri", "Calm", "Arabic"], ["Cairo", "Business", "Arabic"], ["Tajawal", "Business", "Arabic"], ["Almarai", "Business", "Arabic"], ["Noto Sans Tamil", "Calm", "Tamil"], ["Hind Madurai", "Calm", "Tamil"], ["Catamaran", "Calm", "Tamil"], ["Mukta Malar", "Calm", "Tamil"], ["Baloo Thambi 2", "Playful", "Tamil"], ["Noto Sans Telugu", "Calm", "Telugu"], ["Hind Guntur", "Calm", "Telugu"], ["Mandali", "Calm", "Telugu"], ["Baloo Tammudu 2", "Playful", "Telugu"], ["Noto Sans Malayalam", "Calm", "Malayalam"], ["Manjari", "Calm", "Malayalam"], ["Gayathri", "Calm", "Malayalam"], ["Baloo Chettan 2", "Playful", "Malayalam"], ["Noto Sans Kannada", "Calm", "Kannada"], ["Akshar", "Calm", "Kannada"], ["Baloo Tamma 2", "Playful", "Kannada"], ["Noto Sans Gujarati", "Calm", "Gujarati"], ["Hind Vadodara", "Calm", "Gujarati"], ["Mukta Vaani", "Calm", "Gujarati"], ["Baloo Bhai 2", "Playful", "Gujarati"], ["Noto Sans Gurmukhi", "Calm", "Punjabi"], ["Mukta Mahee", "Calm", "Punjabi"], ["Baloo Paaji 2", "Playful", "Punjabi"], ["Noto Sans JP", "Business", "Japanese"], ["Zen Kaku Gothic New", "Business", "Japanese"], ["Noto Serif JP", "Calm", "Japanese"], ["M PLUS Rounded 1c", "Playful", "Japanese"], ["Noto Sans KR", "Business", "Korean"], ["Nanum Gothic", "Business", "Korean"], ["Noto Serif KR", "Calm", "Korean"], ["Jua", "Playful", "Korean"], ["Noto Sans SC", "Business", "Chinese"], ["Noto Sans TC", "Business", "Chinese"], ["Noto Serif SC", "Calm", "Chinese"], ["Ma Shan Zheng", "Artistic", "Chinese"], ["Kanit", "Business", "Thai"], ["Prompt", "Business", "Thai"], ["Mitr", "Business", "Thai"], ["Sarabun", "Calm", "Thai"], ["Noto Sans Thai", "Calm", "Thai"], ["PT Sans", "Business", "Russian"], ["Play", "Business", "Russian"], ["Exo 2", "Business", "Russian"], ["PT Serif", "Calm", "Russian"], ["Russo One", "Loud", "Russian"], ["Tenor Sans", "Calm", "Ukrainian"], ["Cormorant", "Calm", "Ukrainian"], ["GFS Didot", "Fancy", "Greek"], ["Inter Tight", "Business", "Greek"], ["Fira Sans Extra Condensed", "Business", "Greek"], ["Asap", "Business", "Spanish"], ["Cabin", "Business", "Spanish"], ["Hanken Grotesk", "Business", "Spanish"], ["Libre Baskerville", "Fancy", "French"], ["Cormorant Garamond", "Fancy", "French"], ["IBM Plex Sans Condensed", "Business", "German"], ["Fira Code", "Business", "German"], ["Sora", "Futuristic", "Portuguese"], ["Bricolage Grotesque", "Futuristic", "Portuguese"], ["Plus Jakarta Sans", "Business", "Turkish"], ["Urbanist", "Business", "Turkish"], ["Be Vietnam Pro", "Business", "Vietnamese"], ["Lexend", "Business", "Vietnamese"], ["Fraunces", "Fancy", "Italian"], ["Instrument Sans", "Business", "Italian"], ["Figtree", "Business", "Dutch"], ["Outfit", "Business", "Dutch"], ["Schibsted Grotesk", "Business", "Swedish"], ["Archivo Narrow", "Business", "Polish"], ["Spectral SC", "Fancy", "Polish"], ["Barlow Condensed", "Loud", "Czech"], ["IBM Plex Mono", "Business", "Czech"], ["Heebo", "Business", "Hebrew"], ["Assistant", "Business", "Hebrew"], ["Frank Ruhl Libre", "Calm", "Hebrew"], ["Vazirmatn", "Calm", "Persian"], ["Estedad", "Calm", "Persian"], ["Noto Sans Armenian", "Calm", "Armenian"], ["Noto Serif Armenian", "Calm", "Armenian"], ["Noto Sans Georgian", "Calm", "Georgian"], ["Noto Serif Georgian", "Calm", "Georgian"], ["Noto Sans Khmer", "Calm", "Khmer"], ["Battambang", "Calm", "Khmer"], ["Noto Sans Lao", "Calm", "Lao"], ["Noto Serif Lao", "Calm", "Lao"], ["Noto Sans Myanmar", "Calm", "Myanmar"], ["Padauk", "Calm", "Myanmar"], ["Noto Sans Sinhala", "Calm", "Sinhala"], ["Abhaya Libre", "Calm", "Sinhala"], ["Tiro Devanagari Sanskrit", "Calm", "Nepali"], ["Baloo 2", "Playful", "Marathi"], ["Mukta", "Calm", "Marathi"], ["Noto Sans Ethiopic", "Calm", "Amharic"], ["Abyssinica SIL", "Calm", "Amharic"], ["Noto Sans Mongolian", "Calm", "Mongolian"], ["Noto Serif Tibetan", "Calm", "Tibetan"]]; /* [name, feeling, language] */
+var LANGS=[];FONTS.forEach(function(f){if(LANGS.indexOf(f[2])<0)LANGS.push(f[2])});
+LANGS.sort(function(a,b){return a==="Bangla"?-1:b==="Bangla"?1:a<b?-1:1});
+var NOTO=FONTS.filter(function(f){return f[0].indexOf("Noto ")===0})
+ .map(function(f){return [f[0],f[2]]})
+ .concat([["Noto Sans Display","English"],["Noto Serif Display","English"],
+  ["Noto Sans Mono","English"],["Noto Color Emoji","Emoji"]]);
 function $(s){return document.querySelector(s)}
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function famUrl(n){return "https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+"&display=swap"}
+/* --- lazy font CSS loading: one <link> per family, only when its row nears the viewport --- */
+var loaded={},pending=[],flushT=null;
+function flushFonts(){
+ flushT=null;if(!pending.length)return;
+ var batch=pending.splice(0,20);
+ var l=document.createElement("link");l.rel="stylesheet";
+ l.href="https://fonts.googleapis.com/css2?"+batch.map(function(n){
+  return "family="+n.replace(/ /g,"+")}).join("&")+"&display=swap";
+ document.head.appendChild(l);
+ if(pending.length)flushT=setTimeout(flushFonts,60);
+}
+function loadFont(n){
+ if(loaded[n])return;loaded[n]=1;pending.push(n);
+ if(!flushT)flushT=setTimeout(flushFonts,30);
+}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting){loadFont(e.target.dataset.font);io.unobserve(e.target)}})
+},{rootMargin:"700px 0px"}):null;
+function watchRows(scope){
+ document.querySelectorAll(scope+" .font-row").forEach(function(r,i){
+  if(io&&i>5)io.observe(r);else loadFont(r.dataset.font)});
+}
 function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent="Copied!";setTimeout(function(){btn.textContent=o},1400)}}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else fallback();
  function fallback(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}}
 function cssFor(n){return "@import url('"+famUrl(n)+"');\n\nfont-family: '"+n+"', sans-serif;"}
+function sampleFor(lang){return SAMPLES[lang]||SAMPLES.English}
 function row(name,meta,tags,sample,size,color){
- return '<div class="font-row"><div class="font-meta"><b>'+esc(name)+'</b><span>'+esc(meta)+'</span>'+
+ return '<div class="font-row" data-font="'+esc(name)+'"><div class="font-meta"><b>'+esc(name)+'</b><span>'+esc(meta)+'</span>'+
  tags.map(function(t){return '<span class="font-tag">'+esc(t)+'</span>'}).join("")+
- '</div><div class="font-sample" style="font-family:\''+name+'\',sans-serif;font-size:'+size+'px;color:'+color+'">'+esc(sample)+'</div>'+
+ '</div><div class="font-sample" dir="auto" style="font-family:\''+esc(name)+'\',sans-serif;font-size:'+size+'px'+(color?';color:'+color:'')+'">'+esc(sample)+'</div>'+
  '<div class="font-actions"><button data-copycss="'+esc(name)+'">Copy CSS</button>'+
  '<a target="_blank" rel="noopener" href="https://fonts.google.com/specimen/'+name.replace(/ /g,"+")+'">Google Fonts ↗</a></div></div>'}
-var feel="All",lang="All";
-function chips(id,vals,cur,fn){var el=$(id);if(!el)return;el.innerHTML=vals.map(function(v){return '<button data-v="'+v+'" class="'+(v===cur?"on":"")+'">'+v+'</button>'}).join("");
+var feel="All",lang="All",flimit=30,nlimit=30,fontsReady=false,notoReady=false;
+function chips(id,vals,cur,fn){var el=$(id);if(!el)return;el.innerHTML=vals.map(function(v){return '<button data-v="'+esc(v)+'" class="'+(v===cur?"on":"")+'">'+esc(v)+'</button>'}).join("");
  el.querySelectorAll("button").forEach(function(b){b.onclick=function(){fn(b.dataset.v)}})}
+function match(q,name,langName,feelName){
+ return !q||name.toLowerCase().indexOf(q)>-1||langName.toLowerCase().indexOf(q)>-1||
+  (feelName&&feelName.toLowerCase().indexOf(q)>-1)}
 function renderFonts(){
- var q=($("#fsearch").value||"").toLowerCase(),prev=$("#fpreview").value.trim(),
+ var q=($("#fsearch").value||"").trim().toLowerCase(),prev=$("#fpreview").value.trim(),
  size=$("#fsize").value,col=$("#fcolor").value;
  $("#fsizev").textContent=size+"px";
- var list=FONTS.filter(function(f){return (feel==="All"||f[1]===feel)&&(lang==="All"||f[2]===lang)&&(!q||f[0].toLowerCase().indexOf(q)>-1)});
- $("#fcount").textContent=list.length+" fonts";
- $("#fontlist").innerHTML=list.length?list.map(function(f){return row(f[0],f[3],[f[1],f[2]],prev||f[4],size,col)}).join(""):'<p class="sec-count">Kono font pawa jay nai.</p>';
- bindCopy("#fontlist");
- chips("#ffeel",["All","Business","Calm","Playful","Fancy","Artistic","Loud","Futuristic"],feel,function(v){feel=v;renderFonts()});
- chips("#flang",["All","English","Bangla","Hindi","Arabic","Japanese","Korean","Chinese","Thai","Tamil"],lang,function(v){lang=v;renderFonts()});
+ var list=FONTS.filter(function(f){return (feel==="All"||f[1]===feel)&&(lang==="All"||f[2]===lang)&&match(q,f[0],f[2],f[1])});
+ $("#fcount").textContent=list.length+" fonts · "+LANGS.length+" languages"+
+  (lang!=="All"?" · "+lang:"")+(list.length>flimit?" · showing "+flimit:"");
+ $("#fontlist").innerHTML=list.length?list.slice(0,flimit).map(function(f){
+  return row(f[0],f[2]+" · Google Fonts",[f[1],f[2]],prev||sampleFor(f[2]),size,col)}).join("")+
+  (list.length>flimit?'<button class="loadmore" id="fmore">Aro font dekhao ('+(list.length-flimit)+' baki)</button>':"")
+  :'<p class="sec-count">Kono font pawa jay nai.</p>';
+ var m=$("#fmore");if(m)m.onclick=function(){flimit+=30;renderFonts()};
+ bindCopy("#fontlist");watchRows("#fontlist");
+ chips("#ffeel",["All","Business","Calm","Playful","Fancy","Artistic","Loud","Futuristic"],feel,function(v){feel=v;flimit=30;renderFonts()});
+ chips("#flang",["All"].concat(LANGS),lang,function(v){lang=v;flimit=30;renderFonts()});
 }
 function renderNoto(){
- var q=($("#nsearch").value||"").toLowerCase();
- var list=NOTO.filter(function(f){return !q||f[0].toLowerCase().indexOf(q)>-1||f[1].toLowerCase().indexOf(q)>-1});
- $("#notolist").innerHTML=list.length?list.map(function(f){return row(f[0],"Noto family · Google",[f[1]],f[2],34,"")}).join(""):'<p class="sec-count">Kono Noto font pawa jay nai.</p>';
- bindCopy("#notolist");
+ var q=($("#nsearch").value||"").trim().toLowerCase();
+ var list=NOTO.filter(function(f){return match(q,f[0],f[1],"")});
+ var nl=[];NOTO.forEach(function(f){if(nl.indexOf(f[1])<0)nl.push(f[1])});
+ var c=$("#ncount");if(c)c.textContent=list.length+" Noto fonts · "+nl.length+" languages";
+ $("#notolist").innerHTML=list.length?list.slice(0,nlimit).map(function(f){
+  return row(f[0],"Noto family · Google",[f[1]],f[1]==="Emoji"?"😀 🎉 ❤️ 🔥 👍":sampleFor(f[1]),34,"")}).join("")+
+  (list.length>nlimit?'<button class="loadmore" id="nmore">Aro Noto font dekhao ('+(list.length-nlimit)+' baki)</button>':"")
+  :'<p class="sec-count">Kono Noto font pawa jay nai.</p>';
+ var m=$("#nmore");if(m)m.onclick=function(){nlimit+=30;renderNoto()};
+ bindCopy("#notolist");watchRows("#notolist");
 }
 function bindCopy(scope){document.querySelectorAll(scope+" [data-copycss]").forEach(function(b){b.onclick=function(){copyText(cssFor(b.dataset.copycss),b)}})}
 var ICON_ELS=["header",".bar","main","footer"];
@@ -210,15 +215,17 @@ function showSec(sec){
  ICON_ELS.forEach(function(s){var el=$(s);if(el)el.style.display=isIcons?"":"none"});
  ["fonts","noto","knowledge","faq"].forEach(function(s){var el=$("#sec-"+s);if(el)el.hidden=s!==sec});
  if(!isIcons){var c=$("#close");var d=$("#detail");if(d&&getComputedStyle(d).display!=="none"&&c)c.click()}
+ if(sec==="fonts"&&!fontsReady){fontsReady=true;renderFonts()}
+ if(sec==="noto"&&!notoReady){notoReady=true;renderNoto()}
  window.scrollTo(0,0);
 }
 document.addEventListener("DOMContentLoaded",function(){
  document.body.classList.add("sec-icons");if(window.innerWidth<1024)$("#fcolor").value="#f5f5f5";
  document.querySelectorAll("[data-sec]").forEach(function(b){b.onclick=function(){showSec(b.dataset.sec)}});
- ["#fsearch","#fpreview"].forEach(function(s){$(s).addEventListener("input",renderFonts)});
+ ["#fsearch","#fpreview"].forEach(function(s){$(s).addEventListener("input",function(){flimit=30;renderFonts()})});
  $("#fsize").addEventListener("input",renderFonts);
  $("#fcolor").addEventListener("input",renderFonts);
- $("#nsearch").addEventListener("input",renderNoto);
- renderFonts();renderNoto();
+ $("#nsearch").addEventListener("input",function(){nlimit=30;renderNoto()});
+ /* fonts render lazily on first opening the Fonts/Noto section */
 });
 })();

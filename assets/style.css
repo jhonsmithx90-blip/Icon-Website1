@@ -305,3 +305,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
  .faq-list summary{color:#202124}.faq-list p{color:#444746}
  .faq-list code{background:#eef2f7}
 }
+
+.loadmore{display:block;margin:26px auto 6px;background:#8ab4f8;color:#0b1220;border:0;border-radius:999px;padding:13px 30px;font-size:15px;font-weight:700;cursor:pointer}
+@media(min-width:1024px){.loadmore{background:#1a73e8;color:#fff}}
