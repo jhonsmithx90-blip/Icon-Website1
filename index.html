@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icon Website — 4109+ Icons</title><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><h1>Icon Website</h1><p class="sub">Download thousands of modern vector icons for free — no copyright restrictions. Use them in your Android, web and iOS projects as XML, SVG or PNG, free for personal and commercial use.</p></header>
+<div class="bar"><div class="bar-in"><div class="searchwrap"><input id="search" placeholder="Searching icon" autocomplete="off">
+<select id="sort" aria-label="Sort icons"><option value="popular" selected>Popular first</option><option value="new">New first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></div>
+<span id="count">4109+ icons</span></div></div>
+<main><div id="grid"></div><div id="loading">Loading icons…</div><div id="sentinel"></div></main>
+<footer>All icons are free to download and copyright-free — use them in personal and commercial projects, no attribution required.</footer>
+<div id="detail"><div class="sheet">
+<div class="top"><div><h2 id="dname"></h2><p id="dno"></p></div><button id="close" aria-label="Close">×</button></div>
+<div id="preview"></div>
+<div class="row"><span>Size</span><button id="minus">−</button><span id="sizeval"></span><button id="plus">+</button>
+<span>Color</span><input type="color" id="picker"><span id="hex"></span><button id="reset">Reset</button></div>
+<div class="row"><button class="tab on" data-t="web">Web</button><button class="tab" data-t="android">Android</button><button class="tab" data-t="apple">Apple</button></div>
+<div class="row" id="webtools"><button id="dlSvg">SVG</button><button id="dlPng">PNG</button><span>Background</span><button data-bg="white" class="on">White</button><button data-bg="dark">Dark</button></div>
+<div class="row" id="androidtools" style="display:none"><button data-fmt="xml" class="on">XML</button><button data-fmt="compose">Compose</button><button id="copy">Copy code</button></div>
+<div id="codewrap" style="display:none"><pre id="code"></pre></div>
+<p id="locknote" style="display:none">🔒 Locked icon — PNG image download only. Enter the unlock code for XML, SVG and code copy.</p>
+<div id="unlockbox" style="display:none"><div class="row"><input id="codein" placeholder="Unlock code"><button id="unlock">Unlock</button></div><p id="err"></p></div>
+<button id="dl">Download</button>
+</div></div>
+<script src="assets/app.js"></script>
+</body></html>
