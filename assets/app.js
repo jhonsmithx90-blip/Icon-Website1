@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var K=[75,105,99,111,110,55,120,33,81,122],D=[],CH=[],loaded=0,totalChunks=window.__N||0;
-var state={q:"",sort:"popular",shown:120,cur:null,tab:"web",fmt:"xml",size:96,color:"#111827",primary:"#111827",bg:"white",unlockedFor:-1};
+var state={q:"",sort:"popular",shown:120,cur:null,tab:"android",fmt:"xml",size:24,color:"#000000",primary:"#000000",bg:"white",unlockedFor:-1};
 var $=function(s){return document.querySelector(s)};
 function dec(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K[i%K.length];return JSON.parse(new TextDecoder().decode(u))}
 window.__c=function(s){try{var a=dec(s);for(var i=0;i<a.length;i++)D[a[i][0]]=a[i][1]}catch(e){}loaded++;render();if(loaded>=totalChunks)$("#loading").style.display="none"};
@@ -13,23 +13,24 @@ else if(state.sort==="az")a.sort(function(x,y){return D[x].name<D[y].name?-1:1})
 else if(state.sort==="za")a.sort(function(x,y){return D[x].name>D[y].name?-1:1});
 if(state.q){var q=norm(state.q);a=a.filter(function(x){return norm(D[x].name).indexOf(q)>-1||norm(D[x].original).indexOf(q)>-1})}
 return a}
-function primary(ic){if(ic.colors)for(var i=0;i<ic.colors.length;i++)if(ic.colors[i])return ic.colors[i];return "#111827"}
+function primary(ic){if(ic.colors)for(var i=0;i<ic.colors.length;i++)if(ic.colors[i])return ic.colors[i];return "#000000"}
 function fillFor(ic,i,picked,grid){var c=ic.colors?ic.colors[i]:null;
-if(grid)return c||"#e5e7eb";
+if(grid)return c||"#f5f5f5";
 if(!c)return picked;
 if(c.toLowerCase()===state.primary.toLowerCase())return picked;
 return c}
+function previewColor(c){var n=parseInt(c.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return ((0.2126*r+0.7152*g+0.0722*b)/255>0.92)?"#111827":c}
 function svg(ic,size,picked,grid,bg){var p="";for(var i=0;i<ic.paths.length;i++)p+='<path d="'+ic.paths[i]+'" fill="'+fillFor(ic,i,picked,grid)+'" fill-rule="evenodd"/>';
 return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24">'+(bg?'<rect width="24" height="24" fill="'+bg+'"/>':"")+p+"</svg>"}
 function render(){var a=idxs(),g=$("#grid"),h="",n=Math.min(state.shown,a.length);
 $("#count").textContent="4109+ icons";
 for(var j=0;j<n;j++){var i=a[j],ic=D[i],locked=i>=4004;
-h+='<button class="card" data-i="'+i+'"><span class="badges">'+(locked?'<span class="b new">NEW</span><span class="b lock">LOCKED</span>':"")+'</span><span class="ic">'+svg(ic,44,primary(ic),true)+'</span><span class="nm">'+ic.name+'.xml</span><span class="no">#'+(i+1)+"</span></button>"}
+h+='<button class="card" data-i="'+i+'"><span class="badges">'+(locked?'<span class="b new">NEW</span><span class="b lock">LOCKED</span>':"")+'</span><span class="ic">'+svg(ic,40,primary(ic),true)+'</span><span class="nm">'+ic.name+'.xml</span><span class="no">#'+(i+1)+"</span></button>"}
 g.innerHTML=h||'<p class="empty">No icons found</p>';
 var cards=g.querySelectorAll(".card");for(var k=0;k<cards.length;k++)cards[k].onclick=function(){open(+this.dataset.i)}}
 function lockedNow(){return state.cur>=4004&&state.unlockedFor!==state.cur}
-function open(i){state.cur=i;state.unlockedFor=-1;var ic=D[i];state.primary=primary(ic);state.color=state.primary;state.tab="web";state.fmt="xml";state.size=96;
-$("#detail").classList.add("open");$("#dname").textContent=ic.name+".xml";$("#dno").textContent="#"+(i+1)+" of 4109+";
+function open(i){state.cur=i;state.unlockedFor=-1;var ic=D[i];state.primary=primary(ic);state.color=state.primary;state.tab="android";state.fmt="xml";state.size=24;
+$("#detail").classList.add("open");$("#dname").textContent=ic.name.charAt(0).toUpperCase()+ic.name.slice(1);$("#dno").textContent=ic.name+".xml · #"+(i+1)+" of 4109+";$("#dicon").innerHTML=svg(ic,34,state.primary,true);
 $("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();$("#unlockbox").style.display=i>=4004?"block":"none";$("#codein").value="";$("#err").textContent="";updateDetail()}
 function close(){state.unlockedFor=-1;state.cur=null;$("#detail").classList.remove("open")}
 function xmlCode(ic){var s='<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="24dp"\n    android:height="24dp"\n    android:viewportWidth="24"\n    android:viewportHeight="24">\n';
@@ -39,15 +40,17 @@ function composeCode(ic){var s="val "+ic.name.replace(/[^a-zA-Z0-9]/g,"")+"Icon:
 for(var i=0;i<ic.paths.length;i++)s+='        path(fill = SolidColor(Color(0xFF'+fillFor(ic,i,state.color,false).slice(1).toUpperCase()+'))) {\n            addPathNodes("'+ic.paths[i]+'")\n        }\n';
 return s+"    }.build()"}
 function updateDetail(){if(state.cur===null)return;var ic=D[state.cur],lk=lockedNow();
-$("#preview").innerHTML=svg(ic,state.size,state.color,false);
-$("#sizeval").textContent=state.size+"px";
+$("#previewIcon").innerHTML=svg(ic,Math.max(48,Math.min(160,state.size*3)),previewColor(state.color),false);
+$("#sizeval").textContent=state.size;
 var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle("on",tabs[i].dataset.t===state.tab);
-$("#webtools").style.display=state.tab==="web"?"flex":"none";
-$("#androidtools").style.display=state.tab==="android"?"flex":"none";
-$("#codewrap").style.display=state.tab==="android"?"block":"none";
+$("#websection").style.display=state.tab==="web"?"block":"none";
+$("#androidsection").style.display=state.tab==="android"?"block":"none";
+$("#applesection").style.display=state.tab==="apple"?"block":"none";
+$("#useH").textContent=state.fmt==="xml"?"Use with Views":"Use with Compose";
+$("#useP").innerHTML=state.fmt==="xml"?"Vector Drawable XML download kore <b>res/drawable</b> folder-e rakho, tarpor ImageView-te use koro.":"Compose code copy kore project-e paste koro, tarpor Icon-e use koro.";
 $("#code").textContent=lk?"Locked — enter the unlock code to view code.":(state.fmt==="xml"?xmlCode(ic):composeCode(ic));
-$("#copy").disabled=lk;$("#dlSvg").disabled=lk;
-$("#dl").textContent=lk?"Download PNG":("Download "+(state.tab==="web"?"SVG":state.tab==="android"?"XML":"PNG"));
+$("#copy").disabled=lk;$("#copyPreview").disabled=lk;$("#dlSvg").disabled=lk;
+$("#dl").innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>'+"<span>"+(lk?"Download PNG":("Download "+(state.tab==="web"?"SVG":state.tab==="android"?"XML":"PNG")))+"</span>";
 $("#locknote").style.display=lk?"block":"none";
 $("#unlockbox").style.display=state.cur>=4004&&lk?"block":"none"}
 function save(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
@@ -64,8 +67,8 @@ $("#sort").addEventListener("change",function(){state.sort=this.value;state.show
 new IntersectionObserver(function(e){if(e[0].isIntersecting){state.shown+=120;render()}}).observe($("#sentinel"));
 $("#close").onclick=close;$("#detail").addEventListener("click",function(e){if(e.target===this)close()});
 var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){state.tab=this.dataset.t;updateDetail()};
-$("#minus").onclick=function(){state.size=Math.max(24,state.size-8);updateDetail()};
-$("#plus").onclick=function(){state.size=Math.min(192,state.size+8);updateDetail()};
+$("#minus").onclick=function(){state.size=Math.max(12,state.size-4);updateDetail()};
+$("#plus").onclick=function(){state.size=Math.min(64,state.size+4);updateDetail()};
 $("#picker").addEventListener("input",function(){state.color=this.value;$("#hex").textContent=this.value.toUpperCase();updateDetail()});
 $("#reset").onclick=function(){state.color=state.primary;$("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();updateDetail()};
 var bgs=document.querySelectorAll("[data-bg]");for(var j=0;j<bgs.length;j++)bgs[j].onclick=function(){state.bg=this.dataset.bg;var all=document.querySelectorAll("[data-bg]");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",all[k]===this)};
@@ -73,6 +76,7 @@ var fmts=document.querySelectorAll("[data-fmt]");for(var m=0;m<fmts.length;m++)f
 $("#dlSvg").onclick=function(){if(!lockedNow())exportSVG()};
 $("#dlPng").onclick=exportPNG;
 $("#copy").onclick=function(){if(!lockedNow()&&navigator.clipboard)navigator.clipboard.writeText($("#code").textContent)};
+$("#copyPreview").onclick=function(){if(!lockedNow())$("#copy").click()};
 $("#dl").onclick=function(){if(lockedNow()||state.tab==="apple")exportPNG();else if(state.tab==="web")exportSVG();else save(D[state.cur].name+".xml",new Blob([xmlCode(D[state.cur])],{type:"text/xml"}))};
 $("#unlock").onclick=function(){var v=$("#codein").value.trim().toLowerCase();
 if(hash(v)===2861512092){state.unlockedFor=state.cur;$("#err").textContent="";updateDetail()}
