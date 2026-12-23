@@ -10,12 +10,12 @@ function norm(s){return (s||"").toLowerCase().replace(/\s*\.(xml|svg|png)\s*$/,"
 var AI=["claude","gemini","grok","deepseek","muse","chatgpt","copilot","perplexity","metaai","mistral"],PAY=["paypal","bkash","nagad","rocket2","rocket3","visa","mastercard","upay","cellfin","mcash","sendmoney2","sendmoney3","mobilerecharge","payment4","addmoney","billpay","saving","reward","paylater","transfermoney","cashout2"];
 function bn(n){return n.replace(/\d+$/,"")}
 function inCat(i,cat){cat=cat||state.cat;var n=D[i].name;
-if(cat==="all")return true;if(cat==="ui")return i<4004;
-if(cat==="locked")return i>=4004&&i<4111||i>=4132;
-if(cat==="free")return!(i>=4004&&i<4111||i>=4132);
+if(cat==="all")return true;if(cat==="ui")return i<4004||i>=4152;
+if(cat==="locked")return i>=4004&&i<4111||i>=4132&&i<4152;
+if(cat==="free")return!(i>=4004&&i<4111||i>=4132&&i<4152);
 if(cat==="ai")return AI.indexOf(bn(n))>-1||AI.indexOf(n)>-1;
 if(cat==="payment")return i>=4004&&PAY.some(function(x){return n===x||n===x+"2"||bn(n)===bn(x)&&i>=4004});
-if(cat==="social")return i>=4004&&!inCat(i,"ai")&&!inCat(i,"payment")&&bn(n)!=="penis";
+if(cat==="social")return i>=4004&&i<4152&&!inCat(i,"ai")&&!inCat(i,"payment")&&bn(n)!=="penis";
 return true}
 function isDesk(){return window.matchMedia("(min-width:1024px)").matches}
 function idxs(){var a=[],i;for(i=0;i<D.length;i++)if(D[i])a.push(i);
@@ -31,28 +31,28 @@ if(!c)return picked;
 if(c.toLowerCase()===state.primary.toLowerCase())return picked;
 return c}
 function previewColor(c){var n=parseInt(c.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return ((0.2126*r+0.7152*g+0.0722*b)/255>0.92)?"#111827":c}
-function svg(ic,size,picked,grid,bg){var p="";for(var i=0;i<ic.paths.length;i++)p+='<path d="'+ic.paths[i]+'" fill="'+fillFor(ic,i,picked,grid)+'" fill-rule="evenodd"/>';
+function svg(ic,size,picked,grid,bg){var p="";for(var i=0;i<ic.paths.length;i++){var c=fillFor(ic,i,picked,grid);p+=ic.stroke?'<path d="'+ic.paths[i]+'" fill="none" stroke="'+c+'" stroke-width="'+ic.stroke+'" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="'+ic.paths[i]+'" fill="'+c+'" fill-rule="evenodd"/>'}
 return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 24 24">'+(bg?'<rect width="24" height="24" fill="'+bg+'"/>':"")+p+"</svg>"}
 function render(){var a=idxs(),g=$("#grid"),h="",n=Math.min(state.shown,a.length);
-$("#count").textContent="4152+ icons";
-for(var j=0;j<n;j++){var i=a[j],ic=D[i],locked=(i>=4004&&i<4111||i>=4132);
+$("#count").textContent="4176+ icons";
+for(var j=0;j<n;j++){var i=a[j],ic=D[i],locked=(i>=4004&&i<4111||i>=4132&&i<4152);
 h+='<button class="card'+(i===state.cur?" sel":"")+'" data-i="'+i+'"><span class="badges">'+(i>=4004?'<span class="b new">NEW</span>'+(locked?'<span class="b lock">LOCKED</span>':""):"")+'</span><span class="ic">'+svg(ic,40,primary(ic),true)+'</span><span class="nm">'+ic.name+'.xml</span><span class="no">#'+(i+1)+"</span></button>"}
 g.innerHTML=h||'<p class="empty">No icons found</p>';
 var cards=g.querySelectorAll(".card");for(var k=0;k<cards.length;k++)cards[k].onclick=function(){open(+this.dataset.i)}}
-function lockedNow(){return (state.cur>=4004&&state.cur<4111||state.cur>=4132)&&state.unlockedFor!==state.cur}
+function lockedNow(){return (state.cur>=4004&&state.cur<4111||state.cur>=4132&&state.cur<4152)&&state.unlockedFor!==state.cur}
 function open(i){state.cur=i;state.unlockedFor=-1;var ic=D[i];state.primary=primary(ic);state.color=state.primary;state.tab="android";state.fmt="xml";state.size=24;
-$("#detail").classList.add("open");document.body.classList.add("detail-open");render();$("#dname").textContent=ic.name.charAt(0).toUpperCase()+ic.name.slice(1);$("#dno").textContent=ic.name+".xml · #"+(i+1)+" of 4152+";$("#dicon").innerHTML=svg(ic,34,state.primary,true);
-$("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();$("#unlockbox").style.display=(i>=4004&&i<4111||i>=4132)?"block":"none";$("#codein").value="";$("#err").textContent="";updateDetail()}
+$("#detail").classList.add("open");document.body.classList.add("detail-open");render();$("#dname").textContent=ic.name.charAt(0).toUpperCase()+ic.name.slice(1);$("#dno").textContent=ic.name+".xml · #"+(i+1)+" of 4176+";$("#dicon").innerHTML=svg(ic,34,state.primary,true);
+$("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();$("#unlockbox").style.display=(i>=4004&&i<4111||i>=4132&&i<4152)?"block":"none";$("#codein").value="";$("#err").textContent="";updateDetail()}
 function close(){state.unlockedFor=-1;state.cur=null;$("#detail").classList.remove("open");document.body.classList.remove("detail-open");render()}
 function xmlCode(ic){var s='<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="'+state.size+'dp"\n    android:height="'+state.size+'dp"\n    android:viewportWidth="24"\n    android:viewportHeight="24">\n';
-for(var i=0;i<ic.paths.length;i++){var fc=fillFor(ic,i,state.color,false);s+='    <path\n        android:fillColor="'+(fc.toLowerCase()==="#000000"?"@android:color/black":fc)+'"\n        android:fillType="evenOdd"\n        android:pathData="'+ic.paths[i]+'"/>\n'}
+for(var i=0;i<ic.paths.length;i++){var fc=fillFor(ic,i,state.color,false),cc=fc.toLowerCase()==="#000000"?"@android:color/black":fc;s+=ic.stroke?'    <path\n        android:fillColor="@android:color/transparent"\n        android:strokeColor="'+cc+'"\n        android:strokeWidth="'+ic.stroke+'"\n        android:strokeLineCap="round"\n        android:strokeLineJoin="round"\n        android:pathData="'+ic.paths[i]+'"/>\n':'    <path\n        android:fillColor="'+cc+'"\n        android:fillType="evenOdd"\n        android:pathData="'+ic.paths[i]+'"/>\n'}
 return s+"</vector>"}
 function composeCode(ic){var s="val "+ic.name.replace(/[^a-zA-Z0-9]/g,"")+"Icon: ImageVector\n    get() = ImageVector.Builder(\n        name = \""+ic.name+"\", defaultWidth = "+state.size+".dp,\n        defaultHeight = "+state.size+".dp, viewportWidth = 24f,\n        viewportHeight = 24f\n    ).apply {\n";
-for(var i=0;i<ic.paths.length;i++)s+='        path(fill = SolidColor(Color(0xFF'+fillFor(ic,i,state.color,false).slice(1).toUpperCase()+'))) {\n            addPathNodes("'+ic.paths[i]+'")\n        }\n';
+for(var i=0;i<ic.paths.length;i++){var hx=fillFor(ic,i,state.color,false).slice(1).toUpperCase();s+=ic.stroke?'        path(fill = null, stroke = SolidColor(Color(0xFF'+hx+')),\n            strokeLineWidth = '+ic.stroke+'f, strokeLineCap = StrokeCap.Round,\n            strokeLineJoin = StrokeJoin.Round) {\n            addPathNodes("'+ic.paths[i]+'")\n        }\n':'        path(fill = SolidColor(Color(0xFF'+hx+'))) {\n            addPathNodes("'+ic.paths[i]+'")\n        }\n'}
 return s+"    }.build()"}
 
 function codeTexts(ic){var cap=ic.name.charAt(0).toUpperCase()+ic.name.slice(1),hex=state.color.replace("#","").toUpperCase(),sp="";
-for(var i=0;i<ic.paths.length;i++)sp+='  <path d="'+ic.paths[i]+'" fill="'+fillFor(ic,i,state.color,false)+'" fill-rule="evenodd"/>\n';
+for(var i=0;i<ic.paths.length;i++){var c2=fillFor(ic,i,state.color,false);sp+=ic.stroke?'  <path d="'+ic.paths[i]+'" fill="none" stroke="'+c2+'" stroke-width="'+ic.stroke+'" stroke-linecap="round" stroke-linejoin="round"/>\n':'  <path d="'+ic.paths[i]+'" fill="'+c2+'" fill-rule="evenodd"/>\n'}
 return{webImg:'<img src="'+ic.name+'.svg" width="'+state.size+'" height="'+state.size+'" alt="'+ic.name+'" />',
 webSvg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+state.size+'" height="'+state.size+'" viewBox="0 0 24 24">\n'+sp+"</svg>",
 androidUse:"<ImageView ...\n"+'    android:src="@drawable/'+ic.name+'"\n'+"/>",
@@ -80,7 +80,7 @@ var cbs=document.querySelectorAll(".copybtn");for(var c=0;c<cbs.length;c++)cbs[c
 $("#copyPreview").disabled=lk;$("#dlSvg").disabled=lk;
 $("#dl").innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>'+"<span>"+(lk?"Download PNG":("Download "+(state.tab==="web"?"SVG":state.tab==="android"?"XML":"PNG")))+"</span>";
 $("#locknote").style.display=lk?"block":"none";
-$("#unlockbox").style.display=(state.cur>=4004&&state.cur<4111||state.cur>=4132)&&lk?"block":"none"}
+$("#unlockbox").style.display=(state.cur>=4004&&state.cur<4111||state.cur>=4132&&state.cur<4152)&&lk?"block":"none"}
 function save(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
 function bgColor(){return state.bg==="white"?"#ffffff":"#111827"}
 function exportSVG(){var ic=D[state.cur];save(ic.name+".svg",new Blob([svg(ic,512,state.color,false,bgColor())],{type:"image/svg+xml"}))}
