@@ -240,3 +240,68 @@ button:disabled{opacity:.4;cursor:not-allowed}
  .dlbar-in{max-width:none}
  #dl{background:#1a73e8;color:#fff}
 }
+
+/* ===== Fonts/Noto/Knowledge/FAQ sections ===== */
+.secchips{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 2px;max-width:1200px;margin:0 auto;scrollbar-width:none}
+.secchips::-webkit-scrollbar{display:none}
+.secchips button{flex:0 0 auto;background:#1e1e1e;color:#f5f5f5;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:15px;cursor:pointer}
+.secchips button.on{background:#8ab4f8;color:#0b1220;border-color:#8ab4f8;font-weight:700}
+.page-sec{max-width:1200px;margin:0 auto;padding:26px 20px 60px}
+.sec-head h2{font-size:clamp(32px,7vw,46px);margin:0 0 10px;color:#fff}
+.sec-head p{color:#c9c9c9;line-height:1.55;font-size:16px;max-width:820px;margin:0 0 22px}
+.sec-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.sec-search{flex:1 1 220px;background:#1e1e1e;border:1px solid #333;border-radius:999px;color:#fff;padding:14px 20px;font-size:16px;outline:none}
+.sec-search::placeholder{color:#9a9a9a}
+.sec-size{display:flex;align-items:center;gap:10px;color:#c9c9c9;font-size:14px}
+.sec-size input{accent-color:#8ab4f8}
+.sec-color{display:flex;align-items:center;gap:8px;color:#c9c9c9;font-size:14px}
+.sec-color input{width:42px;height:34px;border:0;background:none;cursor:pointer;padding:0}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow button{flex:0 0 auto;background:#1e1e1e;color:#e8e8e8;border:1px solid #333;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.chiprow button.on{background:#8ab4f8;color:#0b1220;border-color:#8ab4f8;font-weight:700}
+.sec-count{color:#9a9a9a;font-size:14px;margin:2px 0 8px}
+.font-row{border-bottom:1px solid #2b2b2b;padding:22px 4px}
+.font-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:#9a9a9a;font-size:13px;margin-bottom:8px}
+.font-meta b{color:#fff;font-size:16px}
+.font-tag{background:#232323;border:1px solid #333;border-radius:999px;padding:3px 10px}
+.font-sample{line-height:1.3;word-break:break-word;color:#f5f5f5}
+.font-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.font-actions button,.font-actions a{background:#8ab4f8;color:#0b1220;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}
+.font-actions a{background:transparent;color:#8ab4f8;border:1px solid #8ab4f8}
+.know-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.know-card{background:#1a1a1a;border:1px solid #2b2b2b;border-radius:18px;padding:22px}
+.know-card h3{margin:0 0 10px;font-size:19px;color:#fff}
+.know-card p{color:#c9c9c9;line-height:1.6;margin:0;font-size:15px}
+.know-card code{background:#262626;border-radius:6px;padding:1px 6px;font-size:13px}
+.faq-list details{background:#1a1a1a;border:1px solid #2b2b2b;border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:16px;color:#fff}
+.faq-list p{color:#c9c9c9;line-height:1.6;margin:12px 0 0}
+.faq-list code{background:#262626;border-radius:6px;padding:1px 6px}
+@media(min-width:1024px){
+ .secchips{display:none}
+ body:not(.sec-icons){padding-left:72px}
+ body:not(.sec-icons) .dside{display:none}
+ .page-sec{max-width:none;margin:0;padding:26px 40px 70px}
+ .sec-head h2{color:#202124;font-size:40px}
+ .sec-head p{color:#5f6368}
+ .sec-search{background:#f0f4f9;border:0;color:#202124}
+ .sec-search::placeholder{color:#5f6368}
+ .sec-size,.sec-color{color:#444746}
+ .sec-size input{accent-color:#1a73e8}
+ .chiprow button{background:#f0f4f9;color:#202124;border-color:#dadce0}
+ .chiprow button.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
+ .sec-count{color:#5f6368}
+ .font-row{border-bottom-color:#e8eaed}
+ .font-meta{color:#5f6368}.font-meta b{color:#202124}
+ .font-tag{background:#f0f4f9;border-color:#e3e8ef}
+ .font-sample{color:#202124}
+ .font-actions button{background:#1a73e8;color:#fff}
+ .font-actions a{color:#1a73e8;border-color:#1a73e8}
+ .know-card{background:#f8fafd;border-color:#e3e8ef}
+ .know-card h3{color:#202124}.know-card p{color:#444746}
+ .know-card code{background:#eef2f7}
+ .faq-list details{background:#f8fafd;border-color:#e3e8ef}
+ .faq-list summary{color:#202124}.faq-list p{color:#444746}
+ .faq-list code{background:#eef2f7}
+}
