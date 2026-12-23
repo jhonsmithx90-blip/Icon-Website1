@@ -134,3 +134,109 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .copybtn svg{width:16px;height:16px}
 .bigdl svg{width:18px;height:18px}
 #dl svg{width:18px;height:18px}
+
+/* ---- Desktop layout (Google Fonts style, >=1024px). Phone unchanged. ---- */
+.drail,.dside,.dtop,.dinfo,.dbrand{display:none}
+@media(min-width:1024px){
+ body{background:#fff;color:#202124;padding-left:336px;transition:padding .2s}
+ body.noside{padding-left:72px}
+ body.detail-open{padding-right:420px}
+ .drail{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;left:0;top:0;bottom:0;width:72px;background:#f0f4f9;z-index:30;padding:16px 6px}
+ .drail-logo{width:40px;height:40px;border-radius:12px;background:#1a73e8;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+ .drail-btn{background:none;border:0;color:#444746;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border-radius:14px;cursor:pointer;width:60px}
+ .drail-btn span{font-size:19px;line-height:1}
+ .drail-btn.on{background:#c2e7ff;color:#001d35;font-weight:700}
+ .drail-foot{margin-top:auto;color:#5f6368;font-size:11px;font-weight:700}
+ .dside{display:block;position:fixed;left:72px;top:0;bottom:0;width:264px;background:#f8fafd;border-right:1px solid #e3e8ef;z-index:29;overflow-y:auto;padding:22px 20px 40px;color:#202124}
+ body.noside .dside{display:none}
+ .dside-head{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600;margin-bottom:22px}
+ #dresetall{background:none;border:0;color:#5f6368;cursor:pointer;font-size:13px}
+ .drow{display:flex;justify-content:space-between;align-items:center;margin:14px 0;font-size:15px}
+ .dswitch{position:relative;width:48px;height:28px;display:inline-block}
+ .dswitch input{opacity:0;width:0;height:0}
+ .dswitch span{position:absolute;inset:0;background:#c4c7c5;border-radius:999px;transition:.2s;cursor:pointer}
+ .dswitch span:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+ .dswitch input:checked+span{background:#1a73e8}
+ .dswitch input:checked+span:before{transform:translateX(20px)}
+ .dslider{display:block;font-size:15px;margin:20px 0}
+ .dslider b{float:right;color:#5f6368;font-weight:500}
+ .dslider input{width:100%;accent-color:#1a73e8;margin:12px 0 2px}
+ .dscale{display:flex;justify-content:space-between;color:#5f6368;font-size:12px}
+ .dscale i{font-style:normal}
+ .dhr{border-top:1px solid #e3e8ef;margin:24px 0}
+ .dside h3{font-size:15px;margin:0 0 12px}
+ .dselect{width:100%;padding:12px;border:1px solid #dadce0;border-radius:10px;background:#eef2f7;color:#202124;margin-bottom:10px;font-size:14px}
+ .dcats{display:flex;flex-direction:column;gap:2px}
+ .dcats button{text-align:left;background:none;border:0;padding:10px 12px;border-radius:999px;color:#202124;font-size:14px;cursor:pointer}
+ .dcats button:hover{background:#e8f0fe}
+ .dcats button.on{background:#c2e7ff;font-weight:700}
+ header{max-width:none;margin:0;padding:20px 32px 4px;display:flex;align-items:center;gap:12px}
+ .dbrand{display:flex;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570);color:#fff;align-items:center;justify-content:center;font-size:18px}
+ h1{font-size:27px;color:#202124;margin:0;letter-spacing:0}
+ h1 .accent{color:#1a73e8}
+ .sub{display:none}
+ .bar{background:rgba(255,255,255,.97);padding:12px 32px 10px}
+ .bar-in{max-width:none;flex-direction:row;align-items:center;gap:18px}
+ .searchwrap{flex:1;background:#f0f4f9;border:0;padding:4px 6px 4px 18px}
+ .searchwrap .mag{color:#5f6368}
+ #search{color:#202124;font-size:16px}
+ #search::placeholder{color:#5f6368}
+ .sortwrap{background:transparent;border-left:1px solid #dadce0;border-radius:0}
+ #sort{color:#202124;padding:12px 36px 12px 18px}
+ #sort option{background:#fff;color:#202124}
+ .sortwrap .chev{color:#5f6368}
+ #count{color:#5f6368;white-space:nowrap}
+ main{max-width:none;margin:0;padding:6px 32px 34px}
+ .dtop{display:flex;align-items:center;gap:18px;margin:8px 0 18px}
+ #dfilters{background:#1a73e8;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer}
+ #dcatlabel{color:#444746;font-size:15px;font-weight:600}
+ .dinfo{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+ .dcard{flex:1 0 190px;background:#f0f4f9;border-radius:18px;padding:18px;color:#202124}
+ .dcard b{font-size:15px;line-height:1.35}
+ .dcard p{color:#5f6368;font-size:13px;line-height:1.45;margin:8px 0 0}
+ #grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+ .card{background:#fff;border:1px solid transparent;color:#3c4043;min-height:122px;padding:24px 6px 14px;border-radius:14px}
+ .card:hover{background:#f8f9fa;border-color:#dadce0}
+ .card.sel{border-color:#1a73e8;background:#f0f4f9;box-shadow:inset 0 0 0 1px #1a73e8}
+ .card .ic{color:#3c4043}
+ .card .ic svg{width:var(--dicon,36px);height:var(--dicon,36px)}
+ .nm{font-family:inherit;font-size:13px;color:#3c4043}
+ .no{color:#9aa0a6}
+ .empty{color:#5f6368}
+ footer{max-width:none;margin:0;color:#5f6368}
+ #loading{color:#5f6368}
+ /* Detail: right side panel */
+ #detail{left:auto;width:420px;background:#fff;border-left:1px solid #dadce0;box-shadow:-10px 0 34px rgba(60,64,67,.18);z-index:40}
+ .sheet{background:#fff;color:#202124;width:100%;margin:0;padding:0 22px 104px}
+ .top{background:#fff;border-bottom:1px solid #e8eaed}
+ .top p{color:#5f6368}
+ #dicon{color:#3c4043}
+ #close{color:#202124;background:#f0f4f9;border-radius:50%}
+ #preview{border:1px solid #dadce0;border-radius:16px}
+ .controls label{color:#202124}
+ .stepper,.colorpill{border-color:#dadce0;background:#fff}
+ .stepper button{color:#202124}
+ #hex{color:#202124}
+ #reset{color:#5f6368}
+ .single-note{color:#444746}
+ .tabs{border-bottom:1px solid #dadce0}
+ .tab{color:#444746}
+ .tab.on{color:#202124;background:#f0f4f9;border-bottom-color:#1a73e8}
+ .bglabel{color:#202124}
+ .bgpill{color:#202124;border-color:#dadce0}
+ .bgpill.on{background:#202124;border-color:#202124;color:#fff}
+ .bigdl{background:#1a73e8;color:#fff}
+ .use-p{color:#5f6368}.use-p b{color:#202124}
+ .codebox{background:#f8f9fa;border:1px solid #e8eaed}
+ .code-text{color:#202124}
+ .copybtn{color:#202124}
+ .radio-btn{color:#202124}
+ .radio-btn.on .radio{border-color:#1a73e8}
+ .radio-btn.on .radio:after{background:#1a73e8}
+ #unlockbox{background:#f8f9fa;border-color:#e8eaed}
+ #codein{background:#fff;color:#202124;border-color:#dadce0}
+ #err{color:#d93025}
+ .dlbar{left:auto;width:420px;background:rgba(255,255,255,.97);border-top:1px solid #e8eaed;z-index:41}
+ .dlbar-in{max-width:none}
+ #dl{background:#1a73e8;color:#fff}
+}
