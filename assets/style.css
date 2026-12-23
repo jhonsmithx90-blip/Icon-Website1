@@ -322,3 +322,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
  .drail-logo{background:none}
  .drail-logo svg{width:40px;height:40px;display:block}
 }
+
+/* section icons from own dataset */
+.drail-btn span{display:flex}.sec-ico{width:24px;height:24px;flex:0 0 auto}
+.secchips button{display:inline-flex;align-items:center;gap:7px}.chip-ico{width:20px;height:20px}
+.know-card h3{display:flex;align-items:center;gap:8px}.know-ico{width:26px;height:26px}
+.drail-btn[data-sec="fonts"].on{background:#d3e3fd}.drail-btn[data-sec="noto"].on{background:#ceead6}
+.drail-btn[data-sec="icons"].on{background:#e9d5ff}.drail-btn[data-sec="knowledge"].on{background:#feefc3}
+.drail-btn[data-sec="faq"].on{background:#fce4ec}
+.secchips button.on .chip-ico{filter:brightness(.75)}
