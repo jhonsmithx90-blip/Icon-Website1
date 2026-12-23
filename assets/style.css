@@ -107,3 +107,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
   #hex{font-size:15px}
   .tab{font-size:17px}
 }
+
+/* ---- Detail tab content (Google Fonts style) ---- */
+.sheet{padding-top:0}
+.top{position:sticky;top:0;background:#101010;z-index:6;padding-top:22px}
+.tab.on{background:#222}
+.bgrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 14px}
+.bglabel{font-size:17px;color:#e5e5e5}
+.bgpill{background:none;color:#f5f5f5;border:1px solid #555;border-radius:999px;padding:13px 26px;cursor:pointer;font-size:16px}
+.bgpill.on{background:#333;border-color:#333}
+.webdl{display:flex;gap:16px;margin:22px 0 6px}
+.bigdl{flex:1;background:#a8c7fa;color:#0b2a5b;border:0;border-radius:999px;padding:19px 10px;font-size:19px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.codebox{background:#262626;border-radius:22px;padding:22px 22px 16px;margin:16px 0}
+.code-text{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.6;color:#f0f0f0;white-space:pre-wrap;word-break:break-all;max-height:340px;overflow:auto}
+.copyrow{display:flex;justify-content:flex-end;margin-top:14px}
+.copybtn{display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:#f5f5f5;font-size:16px;cursor:pointer;padding:6px 2px}
+.copybtn:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:640px){.sheet{padding-top:0}.top{padding-top:18px}.codebox{padding:18px 18px 12px;border-radius:20px}.code-text{font-size:14px}.bgpill{padding:12px 22px}}

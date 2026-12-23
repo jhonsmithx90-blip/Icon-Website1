@@ -33,12 +33,26 @@ function open(i){state.cur=i;state.unlockedFor=-1;var ic=D[i];state.primary=prim
 $("#detail").classList.add("open");$("#dname").textContent=ic.name.charAt(0).toUpperCase()+ic.name.slice(1);$("#dno").textContent=ic.name+".xml · #"+(i+1)+" of 4109+";$("#dicon").innerHTML=svg(ic,34,state.primary,true);
 $("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();$("#unlockbox").style.display=i>=4004?"block":"none";$("#codein").value="";$("#err").textContent="";updateDetail()}
 function close(){state.unlockedFor=-1;state.cur=null;$("#detail").classList.remove("open")}
-function xmlCode(ic){var s='<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="24dp"\n    android:height="24dp"\n    android:viewportWidth="24"\n    android:viewportHeight="24">\n';
-for(var i=0;i<ic.paths.length;i++)s+='    <path\n        android:fillColor="'+fillFor(ic,i,state.color,false)+'"\n        android:fillType="evenOdd"\n        android:pathData="'+ic.paths[i]+'"/>\n';
+function xmlCode(ic){var s='<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="'+state.size+'dp"\n    android:height="'+state.size+'dp"\n    android:viewportWidth="24"\n    android:viewportHeight="24">\n';
+for(var i=0;i<ic.paths.length;i++){var fc=fillFor(ic,i,state.color,false);s+='    <path\n        android:fillColor="'+(fc.toLowerCase()==="#000000"?"@android:color/black":fc)+'"\n        android:fillType="evenOdd"\n        android:pathData="'+ic.paths[i]+'"/>\n'}
 return s+"</vector>"}
-function composeCode(ic){var s="val "+ic.name.replace(/[^a-zA-Z0-9]/g,"")+"Icon: ImageVector\n    get() = ImageVector.Builder(\n        name = \""+ic.name+"\", defaultWidth = 24.dp,\n        defaultHeight = 24.dp, viewportWidth = 24f,\n        viewportHeight = 24f\n    ).apply {\n";
+function composeCode(ic){var s="val "+ic.name.replace(/[^a-zA-Z0-9]/g,"")+"Icon: ImageVector\n    get() = ImageVector.Builder(\n        name = \""+ic.name+"\", defaultWidth = "+state.size+".dp,\n        defaultHeight = "+state.size+".dp, viewportWidth = 24f,\n        viewportHeight = 24f\n    ).apply {\n";
 for(var i=0;i<ic.paths.length;i++)s+='        path(fill = SolidColor(Color(0xFF'+fillFor(ic,i,state.color,false).slice(1).toUpperCase()+'))) {\n            addPathNodes("'+ic.paths[i]+'")\n        }\n';
 return s+"    }.build()"}
+
+function codeTexts(ic){var cap=ic.name.charAt(0).toUpperCase()+ic.name.slice(1),hex=state.color.replace("#","").toUpperCase(),sp="";
+for(var i=0;i<ic.paths.length;i++)sp+='  <path d="'+ic.paths[i]+'" fill="'+fillFor(ic,i,state.color,false)+'" fill-rule="evenodd"/>\n';
+return{webImg:'<img src="'+ic.name+'.svg" width="'+state.size+'" height="'+state.size+'" alt="'+ic.name+'" />',
+webSvg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+state.size+'" height="'+state.size+'" viewBox="0 0 24 24">\n'+sp+"</svg>",
+androidUse:"<ImageView ...\n"+'    android:src="@drawable/'+ic.name+'"\n'+"/>",
+androidXml:xmlCode(ic),
+composeUse:"Icon(\n    imageVector = "+cap+"Icon,\n"+'    contentDescription = "'+ic.name+'",\n'+"    modifier = Modifier.size("+state.size+".dp),\n    tint = Color(0xFF"+hex+")\n)",
+composeDef:composeCode(ic),
+appleSwift:'UIImage(named: "'+ic.name+'")',
+appleObjc:'[UIImage imageNamed:@"'+ic.name+'"]'}}
+function copyText(text,btn){function done(){if(!btn)return;var l=btn.querySelector("span");if(!l)return;var o=l.textContent;l.textContent="Copied!";setTimeout(function(){l.textContent=o},1200)}
+function fb(){var a=document.createElement("textarea");a.value=text;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(fb);else fb()}
 function updateDetail(){if(state.cur===null)return;var ic=D[state.cur],lk=lockedNow();
 $("#previewIcon").innerHTML=svg(ic,Math.max(48,Math.min(160,state.size*3)),previewColor(state.color),false);
 $("#sizeval").textContent=state.size;
@@ -46,10 +60,13 @@ var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++)tabs[i]
 $("#websection").style.display=state.tab==="web"?"block":"none";
 $("#androidsection").style.display=state.tab==="android"?"block":"none";
 $("#applesection").style.display=state.tab==="apple"?"block":"none";
-$("#useH").textContent=state.fmt==="xml"?"Use with Views":"Use with Compose";
-$("#useP").innerHTML=state.fmt==="xml"?"Vector Drawable XML download kore <b>res/drawable</b> folder-e rakho, tarpor ImageView-te use koro.":"Compose code copy kore project-e paste koro, tarpor Icon-e use koro.";
-$("#code").textContent=lk?"Locked — enter the unlock code to view code.":(state.fmt==="xml"?xmlCode(ic):composeCode(ic));
-$("#copy").disabled=lk;$("#copyPreview").disabled=lk;$("#dlSvg").disabled=lk;
+$("#xmlsection").style.display=state.fmt==="xml"?"block":"none";
+$("#composesection").style.display=state.fmt==="compose"?"block":"none";
+$("#webBgNote").textContent=state.bg==="white"?"White background shoho save hobe — dark gallery ba share sheet-eo icon clear dekhabe.":"Dark background shoho save hobe — light gallery ba share sheet-eo icon clear dekhabe.";
+var texts=codeTexts(ic),boxes=document.querySelectorAll("[data-code]");
+for(var b=0;b<boxes.length;b++)boxes[b].textContent=lk?"Locked — enter the unlock code to view code.":(texts[boxes[b].dataset.code]||"");
+var cbs=document.querySelectorAll(".copybtn");for(var c=0;c<cbs.length;c++)cbs[c].disabled=lk;
+$("#copyPreview").disabled=lk;$("#dlSvg").disabled=lk;
 $("#dl").innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>'+"<span>"+(lk?"Download PNG":("Download "+(state.tab==="web"?"SVG":state.tab==="android"?"XML":"PNG")))+"</span>";
 $("#locknote").style.display=lk?"block":"none";
 $("#unlockbox").style.display=state.cur>=4004&&lk?"block":"none"}
@@ -71,12 +88,12 @@ $("#minus").onclick=function(){state.size=Math.max(12,state.size-4);updateDetail
 $("#plus").onclick=function(){state.size=Math.min(64,state.size+4);updateDetail()};
 $("#picker").addEventListener("input",function(){state.color=this.value;$("#hex").textContent=this.value.toUpperCase();updateDetail()});
 $("#reset").onclick=function(){state.color=state.primary;$("#picker").value=state.color;$("#hex").textContent=state.color.toUpperCase();updateDetail()};
-var bgs=document.querySelectorAll("[data-bg]");for(var j=0;j<bgs.length;j++)bgs[j].onclick=function(){state.bg=this.dataset.bg;var all=document.querySelectorAll("[data-bg]");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",all[k]===this)};
+var bgs=document.querySelectorAll("[data-bg]");for(var j=0;j<bgs.length;j++)bgs[j].onclick=function(){state.bg=this.dataset.bg;var all=document.querySelectorAll("[data-bg]");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",all[k]===this);updateDetail()};
 var fmts=document.querySelectorAll("[data-fmt]");for(var m=0;m<fmts.length;m++)fmts[m].onclick=function(){state.fmt=this.dataset.fmt;var all=document.querySelectorAll("[data-fmt]");for(var k=0;k<all.length;k++)all[k].classList.toggle("on",all[k]===this);updateDetail()};
 $("#dlSvg").onclick=function(){if(!lockedNow())exportSVG()};
 $("#dlPng").onclick=exportPNG;
-$("#copy").onclick=function(){if(!lockedNow()&&navigator.clipboard)navigator.clipboard.writeText($("#code").textContent)};
-$("#copyPreview").onclick=function(){if(!lockedNow())$("#copy").click()};
+var copyBtns=document.querySelectorAll(".copybtn");for(var n=0;n<copyBtns.length;n++)copyBtns[n].onclick=function(){if(!lockedNow())copyText(codeTexts(D[state.cur])[this.dataset.copy]||"",this)};
+$("#copyPreview").onclick=function(){if(lockedNow())return;var key=state.tab==="web"?"webSvg":state.tab==="apple"?"appleSwift":state.fmt==="compose"?"composeDef":"androidXml";copyText(codeTexts(D[state.cur])[key],null)};
 $("#dl").onclick=function(){if(lockedNow()||state.tab==="apple")exportPNG();else if(state.tab==="web")exportSVG();else save(D[state.cur].name+".xml",new Blob([xmlCode(D[state.cur])],{type:"text/xml"}))};
 $("#unlock").onclick=function(){var v=$("#codein").value.trim().toLowerCase();
 if(hash(v)===2861512092){state.unlockedFor=state.cur;$("#err").textContent="";updateDetail()}
