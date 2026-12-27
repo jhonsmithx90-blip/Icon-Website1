@@ -1,22 +1,22 @@
 # Icon Website
 
 Static site for GitHub Pages. Upload all files in this folder to a GitHub
-repository and enable GitHub Pages. Design and icons: 4276+.
+repository and enable GitHub Pages. Design and icons: 4300+.
 
-Icons #4153-#4276 are free/unlocked open-source expansion icons from
+Icons #4153-#4300 are free/unlocked open-source expansion icons from
 Lucide (ISC), Tabler Icons (MIT), Phosphor Icons (MIT), and Octicons (MIT),
 obtained from their official upstream repositories.
 
 # Third-Party Icon Licenses
 
-Expansion icons #4153-#4276 were obtained from the official upstream
+Expansion icons #4153-#4300 were obtained from the official upstream
 repositories below (Vectorify was used only as a source-discovery reference;
 no icon data was copied from Vectorify). Keep these notices with copies of
 the icon library.
 
 ## Lucide — ISC License
 Source: https://github.com/lucide-icons/lucide
-Icons: #4153 braincircuit.xml (brain-circuit), #4154 sparkles.xml (sparkles), #4155 workflow.xml (workflow), #4156 coins.xml (coins), #4157 ticket.xml (ticket), #4158 dumbbell.xml (dumbbell), #4159 telescope.xml (telescope), #4160 microscope.xml (microscope), #4177 orbit2.xml (orbit), #4178 eclipse.xml (eclipse), #4179 radiation.xml (radiation), #4180 biohazard.xml (biohazard), #4181 sprout.xml (sprout), #4182 snail2.xml (snail), #4183 turtle.xml (turtle), #4184 rabbit.xml (rabbit), #4185 squirrel.xml (squirrel), #4186 origami.xml (origami), #4187 fan3.xml (fan), #4188 ferriswheel.xml (ferris-wheel), #4189 rollercoaster.xml (roller-coaster), #4190 forklift2.xml (forklift), #4191 siren5.xml (siren), #4192 fireextinguisher.xml (fire-extinguisher), #4193 lifebuoy.xml (life-buoy), #4194 anchor2.xml (anchor), #4195 lighthouse.xml (lighthouse), #4196 volcano2.xml (volcano), #4227 drum.xml (drum), #4228 panda.xml (panda), #4229 icecreamcone.xml (ice-cream-cone), #4230 worm.xml (worm), #4231 cat.xml (cat), #4232 dog.xml (dog), #4233 bird.xml (bird), #4234 fish.xml (fish), #4235 pawprint.xml (paw-print), #4236 shell.xml (shell), #4237 croissant.xml (croissant), #4238 popcorn.xml (popcorn), #4239 kayak.xml (kayak), #4240 sandwich.xml (sandwich), #4241 candycane.xml (candy-cane), #4242 lollipop.xml (lollipop), #4243 cherry.xml (cherry), #4244 grape.xml (grape), #4245 carrot.xml (carrot), #4246 guitar.xml (guitar)
+Icons: #4153 braincircuit.xml (brain-circuit), #4154 sparkles.xml (sparkles), #4155 workflow.xml (workflow), #4156 coins.xml (coins), #4157 ticket.xml (ticket), #4158 dumbbell.xml (dumbbell), #4159 telescope.xml (telescope), #4160 microscope.xml (microscope), #4177 orbit2.xml (orbit), #4178 eclipse.xml (eclipse), #4179 radiation.xml (radiation), #4180 biohazard.xml (biohazard), #4181 sprout.xml (sprout), #4182 snail2.xml (snail), #4183 turtle.xml (turtle), #4184 rabbit.xml (rabbit), #4185 squirrel.xml (squirrel), #4186 origami.xml (origami), #4187 fan3.xml (fan), #4188 ferriswheel.xml (ferris-wheel), #4189 rollercoaster.xml (roller-coaster), #4190 forklift2.xml (forklift), #4191 siren5.xml (siren), #4192 fireextinguisher.xml (fire-extinguisher), #4193 lifebuoy.xml (life-buoy), #4194 anchor2.xml (anchor), #4195 lighthouse.xml (lighthouse), #4196 volcano2.xml (volcano), #4227 drum.xml (drum), #4228 panda.xml (panda), #4229 icecreamcone.xml (ice-cream-cone), #4230 worm.xml (worm), #4231 cat.xml (cat), #4232 dog.xml (dog), #4233 bird.xml (bird), #4234 fish.xml (fish), #4235 pawprint.xml (paw-print), #4236 shell.xml (shell), #4237 croissant.xml (croissant), #4238 popcorn.xml (popcorn), #4239 kayak.xml (kayak), #4240 sandwich.xml (sandwich), #4241 candycane.xml (candy-cane), #4242 lollipop.xml (lollipop), #4243 cherry.xml (cherry), #4244 grape.xml (grape), #4245 carrot.xml (carrot), #4246 guitar.xml (guitar), #4277 tent.xml (tent), #4278 mango.xml (mango), #4279 rose.xml (rose), #4280 cupcake.xml (cupcake), #4281 banana.xml (banana), #4282 bacon.xml (bacon), #4283 shrimp.xml (shrimp), #4284 handbag.xml (handbag), #4285 anvil.xml (anvil), #4286 axe.xml (axe), #4287 shovel.xml (shovel), #4288 pickaxe.xml (pickaxe), #4289 binoculars.xml (binoculars), #4290 toothbrush.xml (toothbrush), #4291 broom.xml (broom), #4292 screwdriver.xml (screwdriver)
 
 ISC License
 
@@ -39,7 +39,7 @@ checked against the upstream LICENSE file.
 
 ## Tabler Icons — MIT License
 Source: https://github.com/tabler/tabler-icons
-Icons: #4161 flask.xml (flask), #4162 atom.xml (atom), #4163 dna.xml (dna), #4164 recycle.xml (recycle), #4165 droplet.xml (droplet), #4166 flame.xml (flame), #4167 medal.xml (medal), #4168 puzzle.xml (puzzle), #4197 tornado2.xml (tornado), #4198 rainbow.xml (rainbow), #4199 snowflake2.xml (snowflake), #4200 airconditioning.xml (air-conditioning), #4201 fridge.xml (fridge), #4202 washmachine.xml (wash-machine), #4203 microwave3.xml (microwave), #4204 sofa.xml (sofa), #4205 armchair.xml (armchair), #4206 lamp.xml (lamp), #4207 bath6.xml (bath), #4208 scooter2.xml (scooter), #4247 cheese.xml (cheese), #4248 mushroom.xml (mushroom), #4249 cactus.xml (cactus), #4250 butterfly.xml (butterfly), #4251 spider.xml (spider), #4252 deer.xml (deer), #4253 burger.xml (burger), #4254 balloon.xml (balloon), #4255 parachute.xml (parachute), #4256 submarine.xml (submarine), #4257 lemon.xml (lemon), #4258 horse.xml (horse)
+Icons: #4161 flask.xml (flask), #4162 atom.xml (atom), #4163 dna.xml (dna), #4164 recycle.xml (recycle), #4165 droplet.xml (droplet), #4166 flame.xml (flame), #4167 medal.xml (medal), #4168 puzzle.xml (puzzle), #4197 tornado2.xml (tornado), #4198 rainbow.xml (rainbow), #4199 snowflake2.xml (snowflake), #4200 airconditioning.xml (air-conditioning), #4201 fridge.xml (fridge), #4202 washmachine.xml (wash-machine), #4203 microwave3.xml (microwave), #4204 sofa.xml (sofa), #4205 armchair.xml (armchair), #4206 lamp.xml (lamp), #4207 bath6.xml (bath), #4208 scooter2.xml (scooter), #4247 cheese.xml (cheese), #4248 mushroom.xml (mushroom), #4249 cactus.xml (cactus), #4250 butterfly.xml (butterfly), #4251 spider.xml (spider), #4252 deer.xml (deer), #4253 burger.xml (burger), #4254 balloon.xml (balloon), #4255 parachute.xml (parachute), #4256 submarine.xml (submarine), #4257 lemon.xml (lemon), #4258 horse.xml (horse), #4293 dragon.xml (dragon), #4294 comet.xml (comet), #4295 meteor.xml (meteor), #4296 skateboard.xml (skateboard), #4297 dumpling.xml (dumpling), #4298 perfume.xml (perfume), #4299 bowl.xml (bowl), #4300 basket.xml (basket)
 
 Copyright (c) 2020-2026 Paweł Kuna
 
