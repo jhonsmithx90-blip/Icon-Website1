@@ -125,8 +125,8 @@ Brand/product logos remain trademarks of their respective owners.
 ## Advertisement
 
 Icon click shows a Google Publisher Tag (GPT) rewarded web sample/test
-unit (`/22639388115/rewarded_web_example`) first; reward earned, then
-Continue opens the icon detail. Load/no-fill failure shows a clear
-fallback. No grid ad slots. AdMob does not run on websites; this test
+unit (`/22639388115/rewarded_web_example`) automatically first; reward
+earned automatically opens the icon detail (no Watch/Continue button).
+Only ad failure/early close shows a minimal Retry / Open icon anyway fallback. No grid ad slots. AdMob does not run on websites; this test
 rewarded ad earns nothing. Real income requires the owner's own
 approved Ad Manager rewarded ad unit replacing the test unit.
