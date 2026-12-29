@@ -124,8 +124,9 @@ Brand/product logos remain trademarks of their respective owners.
 
 ## Advertisement
 
-Icon click shows a Google Publisher Tag (GPT) official test ad
-(`/6355419/Travel/Europe/France/Paris`, 300x250) first; Continue then
-opens the icon detail. No grid ad slots. This is a clickable demo/test
-creative and earns nothing. Real income requires the owner's own
-approved AdSense/Ad Manager account and ad unit replacing the test unit.
+Icon click shows a Google Publisher Tag (GPT) rewarded web sample/test
+unit (`/22639388115/rewarded_web_example`) first; reward earned, then
+Continue opens the icon detail. Load/no-fill failure shows a clear
+fallback. No grid ad slots. AdMob does not run on websites; this test
+rewarded ad earns nothing. Real income requires the owner's own
+approved Ad Manager rewarded ad unit replacing the test unit.
