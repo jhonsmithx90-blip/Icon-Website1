@@ -124,8 +124,8 @@ Brand/product logos remain trademarks of their respective owners.
 
 ## Advertisement
 
-Grid Advertisement slot every 12 icons; icon click shows advertisement
-overlay first, then Continue opens detail. Real income requires the
-owner's approved Google AdSense account and IDs configured in the site
-code (`ADSENSE_CLIENT`, `ADSENSE_GRID_SLOT`,
-`ADSENSE_INTERSTITIAL_SLOT`). Empty IDs show labelled demo placeholders.
+Icon click shows a Google Publisher Tag (GPT) official test ad
+(`/6355419/Travel/Europe/France/Paris`, 300x250) first; Continue then
+opens the icon detail. No grid ad slots. This is a clickable demo/test
+creative and earns nothing. Real income requires the owner's own
+approved AdSense/Ad Manager account and ad unit replacing the test unit.
