@@ -3,7 +3,122 @@
 var K=[75,105,99,111,110,55,120,33,81,122],D=[],CH=[],loaded=0,totalChunks=window.__N||0;
 var state={q:"",sort:"popular",shown:120,cur:null,tab:"android",fmt:"xml",size:24,color:"#000000",primary:"#000000",bg:"white",unlockedFor:-1,cat:"all",fill:true};
 var $=function(s){return document.querySelector(s)};
-var GPT_TEST_AD_UNIT="/6355419/Travel/Europe/France/Paris",AD_COUNTDOWN_SECONDS=3,_gptLoaded=false,_gptEnabled=false,_adCounter=0,_adSlot=null;function loadGpt(){window.googletag=window.googletag||{cmd:[]};if(_gptLoaded)return;_gptLoaded=true;var sc=document.createElement("script");sc.async=true;sc.src="https://securepubads.g.doubleclick.net/tag/js/gpt.js";sc.crossOrigin="anonymous";document.head.appendChild(sc)}function showAdThen(openFn){loadGpt();var o=$("#adOverlay");if(!o){o=document.createElement("div");o.id="adOverlay";o.className="ad-overlay";o.innerHTML='<div class="ad-box" role="dialog" aria-modal="true" aria-label="Test advertisement"><span class="ad-label">Test Advertisement</span><div class="ad-slot" id="adSlot"></div><p id="adWait"></p><button class="ad-continue" id="adContinue" disabled>Continue</button></div>';document.body.appendChild(o)}var box=$("#adSlot");box.innerHTML="";var d=document.createElement("div");d.id="gpt-test-ad-"+(++_adCounter);d.className="gpt-test-ad";box.appendChild(d);window.googletag.cmd.push(function(){if(_adSlot){try{googletag.destroySlots([_adSlot])}catch(e){}}_adSlot=googletag.defineSlot(GPT_TEST_AD_UNIT,[300,250],d.id);if(!_adSlot)return;_adSlot.addService(googletag.pubads());if(!_gptEnabled){googletag.enableServices();_gptEnabled=true}googletag.display(d.id)});var b=$("#adContinue"),w=$("#adWait"),left=AD_COUNTDOWN_SECONDS;b.disabled=true;b.textContent="Continue ("+left+")";w.textContent="Advertisement sesh hole icon detail khulbe.";o.classList.add("open");var t=setInterval(function(){left--;if(left>0){b.textContent="Continue ("+left+")";return}clearInterval(t);b.disabled=false;b.textContent="Continue to icon";w.textContent="Ekhon icon detail-e jete paro."},1000);b.onclick=function(){o.classList.remove("open");openFn()}}
+var GPT_REWARDED_TEST_UNIT = "/22639388115/rewarded_web_example";
+var gptScriptLoaded = false, gptServicesEnabled = false, gptListenersReady = false;
+var rewardedSession = null;
+function loadGpt() {
+  window.googletag = window.googletag || { cmd: [] };
+  if (gptScriptLoaded) return;
+  gptScriptLoaded = true;
+  const sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://securepubads.g.doubleclick.net/tag/js/gpt.js";
+  sc.crossOrigin = "anonymous";
+  document.head.appendChild(sc);
+}
+function showAdThen(openFn) {
+  loadGpt();
+  let overlay = $("#adOverlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "adOverlay"; overlay.className = "ad-overlay";
+    overlay.innerHTML = '<div class="ad-box" role="dialog" aria-modal="true" aria-label="Test rewarded advertisement">' +
+      '<span class="ad-label">Test Rewarded Advertisement</span>' +
+      '<h2 class="ad-title">Watch ad to open icon</h2>' +
+      '<div class="ad-slot ad-reward-slot" id="adSlot">🎁</div>' +
+      '<p id="adWait"></p>' +
+      '<button class="ad-continue" id="adWatch" disabled>Loading rewarded ad…</button>' +
+      '<button class="ad-continue ad-secondary" id="adContinue" disabled>Continue to icon</button></div>';
+    document.body.appendChild(overlay);
+  }
+  const watchBtn = $("#adWatch"), continueBtn = $("#adContinue"), wait = $("#adWait");
+  const session = { openFn, slot: null, readyEvent: null, granted: false, finished: false, timer: null };
+  rewardedSession = session;
+  function setState(text, watchText, watchEnabled, continueText, continueEnabled) {
+    wait.textContent = text;
+    watchBtn.textContent = watchText; watchBtn.disabled = !watchEnabled;
+    continueBtn.textContent = continueText; continueBtn.disabled = !continueEnabled;
+  }
+  function fallback(reason) {
+    if (session.finished || session.granted) return;
+    clearTimeout(session.timer);
+    setState(reason + " Reward pawa jay nai, tobu icon khulte paro.",
+      "Watch rewarded ad again", true, "Open icon without reward", false);
+    continueBtn.disabled = false;
+  }
+  session.fallback = fallback;
+  session.grant = () => {
+    if (session.finished) return;
+    session.granted = true; clearTimeout(session.timer);
+    setState("Reward earned ✓ Ekhon icon detail khulbe.",
+      "Reward earned ✓", false, "Continue to icon", true);
+  };
+  session.closed = () => {
+    if (session.finished) return;
+    if (session.granted) session.grant();
+    else fallback("Advertisement reward-er age close hoyeche.");
+  };
+  session.ready = (event) => {
+    session.readyEvent = event; clearTimeout(session.timer);
+    setState("Rewarded advertisement ready. Puro ad dekhle reward pabe, tarpor icon detail khulbe.",
+      "Watch rewarded ad", true, "Continue to icon", false);
+  };
+  watchBtn.onclick = () => {
+    if (session.readyEvent) {
+      setState("Advertisement cholche… reward pawa porjonto dekho.",
+        "Watching advertisement…", false, "Continue to icon", false);
+      let shown = false;
+      try { shown = session.readyEvent.makeRewardedVisible(); } catch (e) {}
+      if (shown === false) fallback("Advertisement show kora jay nai.");
+      return;
+    }
+    requestRewarded();
+  };
+  continueBtn.onclick = () => {
+    if (session.finished) return;
+    session.finished = true; clearTimeout(session.timer);
+    overlay.classList.remove("open");
+    window.googletag.cmd.push(() => {
+      if (session.slot) { try { googletag.destroySlots([session.slot]); } catch (e) {} }
+    });
+    openFn();
+  };
+  function requestRewarded() {
+    session.readyEvent = null; session.granted = false;
+    setState("Rewarded advertisement load hocche…",
+      "Loading rewarded ad…", false, "Continue to icon", false);
+    clearTimeout(session.timer);
+    session.timer = setTimeout(() => fallback("Advertisement load hoy nai / no fill."), 8000);
+    window.googletag.cmd.push(() => {
+      if (session.finished) return;
+      if (!gptListenersReady) {
+        gptListenersReady = true;
+        googletag.pubads().addEventListener("rewardedSlotReady", (event) => {
+          if (rewardedSession && event.slot === rewardedSession.slot) rewardedSession.ready(event);
+        });
+        googletag.pubads().addEventListener("rewardedSlotGranted", (event) => {
+          if (rewardedSession && event.slot === rewardedSession.slot) rewardedSession.grant();
+        });
+        googletag.pubads().addEventListener("rewardedSlotClosed", (event) => {
+          if (rewardedSession && event.slot === rewardedSession.slot) rewardedSession.closed();
+        });
+        googletag.pubads().addEventListener("slotRenderEnded", (event) => {
+          if (rewardedSession && event.slot === rewardedSession.slot && event.isEmpty)
+            rewardedSession.fallback("Advertisement pawa jay nai / no fill.");
+        });
+      }
+      if (session.slot) { try { googletag.destroySlots([session.slot]); } catch (e) {} }
+      session.slot = googletag.defineOutOfPageSlot(
+        GPT_REWARDED_TEST_UNIT, googletag.enums.OutOfPageFormat.REWARDED);
+      if (!session.slot) { fallback("Ei browser/page-e rewarded advertisement support nai."); return; }
+      session.slot.addService(googletag.pubads());
+      if (!gptServicesEnabled) { googletag.enableServices(); gptServicesEnabled = true; }
+      googletag.display(session.slot);
+    });
+  }
+  overlay.classList.add("open");
+  requestRewarded();
+}
 function dec(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K[i%K.length];return JSON.parse(new TextDecoder().decode(u))}
 window.__c=function(s){try{var a=dec(s);for(var i=0;i<a.length;i++)D[a[i][0]]=a[i][1]}catch(e){}loaded++;render();if(loaded>=totalChunks)$("#loading").style.display="none"};
 function loadChunks(){for(var i=0;i<totalChunks;i++){var sc=document.createElement("script");sc.src="assets/d"+(i<10?"0":"")+i+".js";sc.async=true;document.head.appendChild(sc)}}

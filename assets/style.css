@@ -331,7 +331,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .drail-btn[data-sec="icons"].on{background:#e9d5ff}.drail-btn[data-sec="knowledge"].on{background:#feefc3}
 .drail-btn[data-sec="faq"].on{background:#fce4ec}
 .secchips button.on .chip-ico{filter:brightness(.75)}
-/* Advertisement: icon click-e GPT test ad overlay (grid-e ad nai) */
+/* Test Rewarded Advertisement: icon click-e GPT rewarded overlay (grid-e ad nai) */
 .ad-overlay .ad-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#bfdbfe;font-weight:700}
 .ad-overlay{position:fixed;inset:0;z-index:100;background:rgba(3,7,18,.94);display:none;align-items:center;justify-content:center;padding:18px}
 .ad-overlay.open{display:flex}
@@ -341,3 +341,4 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .gpt-test-ad{width:300px;height:250px;max-width:100%}
 .ad-continue{width:100%;border:0;border-radius:999px;padding:14px;background:#38bdf8;color:#082f49;font-weight:800;font-size:16px;cursor:pointer}
 .ad-continue:disabled{background:#374151;color:#9ca3af;cursor:wait}
+.ad-title{font-size:28px;margin:10px 0 4px}.ad-reward-slot{min-height:120px;font-size:64px}.ad-secondary{margin-top:10px;background:#1f2937;color:#f9fafb;border:1px solid #4b5563}.ad-secondary:disabled{background:#111827;color:#6b7280}
