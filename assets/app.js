@@ -24,57 +24,21 @@ function showAdThen(openFn) {
     overlay.id = "adOverlay"; overlay.className = "ad-overlay";
     overlay.innerHTML = '<div class="ad-box" role="dialog" aria-modal="true" aria-label="Test rewarded advertisement">' +
       '<span class="ad-label">Test Rewarded Advertisement</span>' +
-      '<h2 class="ad-title">Watch ad to open icon</h2>' +
       '<div class="ad-slot ad-reward-slot" id="adSlot">🎁</div>' +
-      '<p id="adWait"></p>' +
-      '<button class="ad-continue" id="adWatch" disabled>Loading rewarded ad…</button>' +
-      '<button class="ad-continue ad-secondary" id="adContinue" disabled>Continue to icon</button></div>';
+      '<p id="adWait">Advertisement load hocche…</p>' +
+      '<button class="ad-continue" id="adRetry" style="display:none">Retry</button>' +
+      '<button class="ad-continue ad-secondary" id="adOpenAnyway" style="display:none">Open icon anyway</button></div>';
     document.body.appendChild(overlay);
   }
-  const watchBtn = $("#adWatch"), continueBtn = $("#adContinue"), wait = $("#adWait");
-  const session = { openFn, slot: null, readyEvent: null, granted: false, finished: false, timer: null };
+  const retryBtn = $("#adRetry"), openBtn = $("#adOpenAnyway"), wait = $("#adWait");
+  const session = { openFn, slot: null, granted: false, finished: false, timer: null };
   rewardedSession = session;
-  function setState(text, watchText, watchEnabled, continueText, continueEnabled) {
+  function loading(text) {
     wait.textContent = text;
-    watchBtn.textContent = watchText; watchBtn.disabled = !watchEnabled;
-    continueBtn.textContent = continueText; continueBtn.disabled = !continueEnabled;
+    retryBtn.style.display = "none"; openBtn.style.display = "none";
+    overlay.classList.add("open");
   }
-  function fallback(reason) {
-    if (session.finished || session.granted) return;
-    clearTimeout(session.timer);
-    setState(reason + " Reward pawa jay nai, tobu icon khulte paro.",
-      "Watch rewarded ad again", true, "Open icon without reward", false);
-    continueBtn.disabled = false;
-  }
-  session.fallback = fallback;
-  session.grant = () => {
-    if (session.finished) return;
-    session.granted = true; clearTimeout(session.timer);
-    setState("Reward earned ✓ Ekhon icon detail khulbe.",
-      "Reward earned ✓", false, "Continue to icon", true);
-  };
-  session.closed = () => {
-    if (session.finished) return;
-    if (session.granted) session.grant();
-    else fallback("Advertisement reward-er age close hoyeche.");
-  };
-  session.ready = (event) => {
-    session.readyEvent = event; clearTimeout(session.timer);
-    setState("Rewarded advertisement ready. Puro ad dekhle reward pabe, tarpor icon detail khulbe.",
-      "Watch rewarded ad", true, "Continue to icon", false);
-  };
-  watchBtn.onclick = () => {
-    if (session.readyEvent) {
-      setState("Advertisement cholche… reward pawa porjonto dekho.",
-        "Watching advertisement…", false, "Continue to icon", false);
-      let shown = false;
-      try { shown = session.readyEvent.makeRewardedVisible(); } catch (e) {}
-      if (shown === false) fallback("Advertisement show kora jay nai.");
-      return;
-    }
-    requestRewarded();
-  };
-  continueBtn.onclick = () => {
+  function finish() {
     if (session.finished) return;
     session.finished = true; clearTimeout(session.timer);
     overlay.classList.remove("open");
@@ -82,11 +46,37 @@ function showAdThen(openFn) {
       if (session.slot) { try { googletag.destroySlots([session.slot]); } catch (e) {} }
     });
     openFn();
+  }
+  function fallback(reason) {
+    if (session.finished || session.granted) return;
+    clearTimeout(session.timer);
+    wait.textContent = reason;
+    retryBtn.style.display = ""; openBtn.style.display = "";
+    overlay.classList.add("open");
+  }
+  session.fallback = fallback;
+  session.grant = () => {
+    if (session.finished) return;
+    session.granted = true; clearTimeout(session.timer);
+    // Ad close holei automatically icon detail khulbe; kono button lagbe na.
   };
+  session.closed = () => {
+    if (session.finished) return;
+    if (session.granted) finish();
+    else fallback("Advertisement reward-er age close hoyeche.");
+  };
+  session.ready = (event) => {
+    clearTimeout(session.timer);
+    overlay.classList.remove("open");
+    let shown = false;
+    try { shown = event.makeRewardedVisible(); } catch (e) {}
+    if (shown === false) fallback("Advertisement show kora jay nai.");
+  };
+  retryBtn.onclick = () => requestRewarded();
+  openBtn.onclick = () => finish();
   function requestRewarded() {
-    session.readyEvent = null; session.granted = false;
-    setState("Rewarded advertisement load hocche…",
-      "Loading rewarded ad…", false, "Continue to icon", false);
+    session.granted = false;
+    loading("Advertisement load hocche…");
     clearTimeout(session.timer);
     session.timer = setTimeout(() => fallback("Advertisement load hoy nai / no fill."), 8000);
     window.googletag.cmd.push(() => {
@@ -116,7 +106,6 @@ function showAdThen(openFn) {
       googletag.display(session.slot);
     });
   }
-  overlay.classList.add("open");
   requestRewarded();
 }
 function dec(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K[i%K.length];return JSON.parse(new TextDecoder().decode(u))}
