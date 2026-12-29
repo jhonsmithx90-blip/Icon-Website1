@@ -331,3 +331,18 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .drail-btn[data-sec="icons"].on{background:#e9d5ff}.drail-btn[data-sec="knowledge"].on{background:#feefc3}
 .drail-btn[data-sec="faq"].on{background:#fce4ec}
 .secchips button.on .chip-ico{filter:brightness(.75)}
+/* Advertisement slots: grid every 12 icons + click interstitial */
+.ad-card{position:relative;background:linear-gradient(145deg,#172554,#1e3a5f);border:1px dashed #60a5fa;border-radius:16px;color:#eff6ff;min-height:138px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:hidden}
+.ad-card .ad-label,.ad-overlay .ad-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#bfdbfe;font-weight:700}
+.ad-card .ad-title{font-size:17px;font-weight:800}.ad-card .ad-note{font-size:11px;color:#dbeafe;line-height:1.4}
+.ad-card ins.adsbygoogle{display:block;width:100%;min-height:90px}
+.ad-overlay{position:fixed;inset:0;z-index:100;background:rgba(3,7,18,.94);display:none;align-items:center;justify-content:center;padding:18px}
+.ad-overlay.open{display:flex}
+.ad-box{width:min(520px,100%);background:#111827;border:1px solid #374151;border-radius:22px;color:#f9fafb;padding:22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.ad-box h2{margin:8px 0;font-size:28px}.ad-box p{color:#d1d5db;line-height:1.5}
+.ad-slot{min-height:250px;border:1px dashed #60a5fa;border-radius:16px;background:linear-gradient(145deg,#172554,#164e63);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;margin:16px 0}
+.ad-slot ins.adsbygoogle{display:block;width:100%;min-height:250px}
+.ad-continue{width:100%;border:0;border-radius:999px;padding:14px;background:#38bdf8;color:#082f49;font-weight:800;font-size:16px;cursor:pointer}
+.ad-continue:disabled{background:#374151;color:#9ca3af;cursor:wait}
+@media(max-width:640px){.ad-card{min-height:118px;padding:12px 6px}.ad-card .ad-title{font-size:14px}}
+@media(min-width:1024px){.ad-card{background:linear-gradient(145deg,#eff6ff,#dbeafe);color:#1e3a8a;border-color:#93c5fd;min-height:122px}.ad-card .ad-label{color:#2563eb}.ad-card .ad-note{color:#475569}}

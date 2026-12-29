@@ -3,6 +3,12 @@
 var K=[75,105,99,111,110,55,120,33,81,122],D=[],CH=[],loaded=0,totalChunks=window.__N||0;
 var state={q:"",sort:"popular",shown:120,cur:null,tab:"android",fmt:"xml",size:24,color:"#000000",primary:"#000000",bg:"white",unlockedFor:-1,cat:"all",fill:true};
 var $=function(s){return document.querySelector(s)};
+var ADSENSE_CLIENT="",ADSENSE_GRID_SLOT="",ADSENSE_INTERSTITIAL_SLOT="",AD_EVERY_ICONS=12,AD_COUNTDOWN_SECONDS=3,_adsLoaded=false;
+function loadAdSense(){if(!ADSENSE_CLIENT||_adsLoaded)return;_adsLoaded=true;var sc=document.createElement("script");sc.async=true;sc.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(ADSENSE_CLIENT);sc.crossOrigin="anonymous";document.head.appendChild(sc)}
+function adUnitHtml(slot){return ADSENSE_CLIENT&&slot?'<ins class="adsbygoogle" style="display:block" data-ad-client="'+ADSENSE_CLIENT+'" data-ad-slot="'+slot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>':'<span class="ad-title">Advertisement</span><span class="ad-note">AdSense-ready slot<br>Add approved AdSense IDs for real ads</span>'}
+function pushAds(scope){if(!ADSENSE_CLIENT)return;loadAdSense();var a=(scope||document).querySelectorAll("ins.adsbygoogle:not([data-ad-status])");for(var i=0;i<a.length;i++){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}}
+function gridAdHtml(){return '<div class="ad-card" aria-label="Advertisement"><span class="ad-label">Advertisement</span>'+adUnitHtml(ADSENSE_GRID_SLOT)+'</div>'}
+function showAdThen(openFn){var o=$("#adOverlay");if(!o){o=document.createElement("div");o.id="adOverlay";o.className="ad-overlay";o.innerHTML='<div class="ad-box" role="dialog" aria-modal="true" aria-label="Advertisement"><span class="ad-label">Advertisement</span><h2>Advertisement</h2><div class="ad-slot" id="adSlot"></div><p id="adWait"></p><button class="ad-continue" id="adContinue" disabled>Continue</button></div>';document.body.appendChild(o)}$("#adSlot").innerHTML=adUnitHtml(ADSENSE_INTERSTITIAL_SLOT);var b=$("#adContinue"),w=$("#adWait"),left=AD_COUNTDOWN_SECONDS;b.disabled=true;b.textContent="Continue ("+left+")";w.textContent="Advertisement sesh hole icon detail khulbe.";o.classList.add("open");pushAds(o);var t=setInterval(function(){left--;if(left>0){b.textContent="Continue ("+left+")";return}clearInterval(t);b.disabled=false;b.textContent="Continue to icon";w.textContent="Ekhon icon detail-e jete paro."},1000);b.onclick=function(){o.classList.remove("open");openFn()}}
 function dec(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K[i%K.length];return JSON.parse(new TextDecoder().decode(u))}
 window.__c=function(s){try{var a=dec(s);for(var i=0;i<a.length;i++)D[a[i][0]]=a[i][1]}catch(e){}loaded++;render();if(loaded>=totalChunks)$("#loading").style.display="none"};
 function loadChunks(){for(var i=0;i<totalChunks;i++){var sc=document.createElement("script");sc.src="assets/d"+(i<10?"0":"")+i+".js";sc.async=true;document.head.appendChild(sc)}}
@@ -36,9 +42,9 @@ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+
 function render(){var a=idxs(),g=$("#grid"),h="",n=Math.min(state.shown,a.length);
 $("#count").textContent="4348+ icons";
 for(var j=0;j<n;j++){var i=a[j],ic=D[i],locked=(i>=4004&&i<4111||i>=4132&&i<4152);
-h+='<button class="card'+(i===state.cur?" sel":"")+'" data-i="'+i+'"><span class="badges">'+(i>=4004?'<span class="b new">NEW</span>'+(locked?'<span class="b lock">LOCKED</span>':""):"")+'</span><span class="ic">'+svg(ic,40,primary(ic),true)+'</span><span class="nm">'+ic.name+'.xml</span><span class="no">#'+(i+1)+"</span></button>"}
+h+='<button class="card'+(i===state.cur?" sel":"")+'" data-i="'+i+'"><span class="badges">'+(i>=4004?'<span class="b new">NEW</span>'+(locked?'<span class="b lock">LOCKED</span>':""):"")+'</span><span class="ic">'+svg(ic,40,primary(ic),true)+'</span><span class="nm">'+ic.name+'.xml</span><span class="no">#'+(i+1)+"</span></button>";if((j+1)%AD_EVERY_ICONS===0&&j+1<n)h+=gridAdHtml()}
 g.innerHTML=h||'<p class="empty">No icons found</p>';
-var cards=g.querySelectorAll(".card");for(var k=0;k<cards.length;k++)cards[k].onclick=function(){open(+this.dataset.i)}}
+pushAds(g);var cards=g.querySelectorAll(".card");for(var k=0;k<cards.length;k++)cards[k].onclick=function(){var i=+this.dataset.i;showAdThen(function(){open(i)})}}
 function lockedNow(){return (state.cur>=4004&&state.cur<4111||state.cur>=4132&&state.cur<4152)&&state.unlockedFor!==state.cur}
 function open(i){state.cur=i;state.unlockedFor=-1;var ic=D[i];state.primary=primary(ic);state.color=state.primary;state.tab="android";state.fmt="xml";state.size=24;
 $("#detail").classList.add("open");document.body.classList.add("detail-open");render();$("#dname").textContent=ic.name.charAt(0).toUpperCase()+ic.name.slice(1);$("#dno").textContent=ic.name+".xml · #"+(i+1)+" of 4348+";$("#dicon").innerHTML=svg(ic,34,state.primary,true);
