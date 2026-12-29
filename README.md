@@ -121,3 +121,11 @@ under the Apache License Version 2.0:
 https://developers.google.com/fonts/docs/material_symbols
 Brand/product logos remain trademarks of their respective owners.
 
+
+## Advertisement
+
+Grid Advertisement slot every 12 icons; icon click shows advertisement
+overlay first, then Continue opens detail. Real income requires the
+owner's approved Google AdSense account and IDs configured in the site
+code (`ADSENSE_CLIENT`, `ADSENSE_GRID_SLOT`,
+`ADSENSE_INTERSTITIAL_SLOT`). Empty IDs show labelled demo placeholders.
