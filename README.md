@@ -3,13 +3,13 @@
 Static site for GitHub Pages. Upload all files in this folder to a GitHub
 repository and enable GitHub Pages. Design and icons: 8884+.
 
-Icons #4153-#9652 are free/unlocked open-source expansion icons from
+Icons #4153-#9676 are free/unlocked open-source expansion icons from
 Lucide (ISC), Tabler Icons (MIT), Phosphor Icons (MIT), and Octicons (MIT),
 obtained from their official upstream repositories.
 
 # Third-Party Icon Licenses
 
-Expansion icons #4153-#9652 were obtained from the official upstream
+Expansion icons #4153-#9676 were obtained from the official upstream
 repositories below (Vectorify was used only as a source-discovery reference;
 no icon data was copied from Vectorify). Keep these notices with copies of
 the icon library.
